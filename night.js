@@ -144,7 +144,7 @@
           const iconHtml = icon
             ? `<img class="browse-card-icon" src="${encodeURI(icon)}" alt="${name}" loading="lazy" decoding="async" onerror="this.style.display='none'; this.parentElement.classList.add('icon-missing');">`
             : '';
-          return `<div class="browse-tile"><a class="browse-card" href="${href}">${iconHtml}</a><div class="browse-card-name">${name}</div></div>`;
+          return `<div class="browse-tile" data-game-url="${href}" title="Play ${name}"><a class="browse-card" href="${href}" data-game-url="${href}">${iconHtml}</a><div class="browse-card-name">${name}</div></div>`;
         })
         .join('');
     },
@@ -323,7 +323,7 @@
       const icon = util.iconPathFor(item);
       const href = encodeURI(`${base}${item.url}`) || '#';
       const imgHtml = icon ? `<img class="featured-icon" src="${encodeURI(icon)}" alt="${name}" loading="lazy">` : '';
-      return `<div class="featured-slide">${imgHtml}<div class="featured-meta"><div class="featured-title">${name}</div></div><a class="featured-play" href="${href}" target="_blank" rel="noopener">Just Play</a></div>`;
+      return `<div class="featured-slide">${imgHtml}<div class="featured-meta"><div class="featured-title">${name}</div></div><a class="featured-play" href="${href}" data-game-url="${href}">Play</a></div>`;
     },
     renderDots() {
       if (!this.dotsEl) return;
@@ -425,12 +425,502 @@
     },
   };
 
+  const gameVisor = {
+    overlay: null,
+    container: null,
+    iframe: null,
+    titleEl: null,
+    titlebar: null,
+    closeBtn: null,
+    minimizeBtn: null,
+    fullscreenBtn: null,
+    loader: null,
+    progressBar: null,
+    progressTimer: null,
+    progressValue: 0,
+    dock: null,
+    dockToggle: null,
+    dockTabs: null,
+    isDragging: false,
+    isDragCandidate: false,
+    dragStartX: 0,
+    dragStartY: 0,
+    dragOffsetX: 0,
+    dragOffsetY: 0,
+    tabs: [],
+    activeTabId: null,
+    currentBlobUrl: null,
+
+    init() {
+      this.overlay = document.getElementById('gameVisorOverlay');
+      this.container = document.getElementById('gameVisor');
+      this.iframe = document.getElementById('gameVisorIframe');
+      this.titleEl = document.getElementById('gameVisorTitle');
+      this.titlebar = document.getElementById('gameVisorTitlebar');
+      this.closeBtn = document.getElementById('gameVisorClose');
+      this.minimizeBtn = document.getElementById('gameVisorMinimize');
+      this.fullscreenBtn = document.getElementById('gameVisorFullscreen');
+      this.refreshBtn = document.getElementById('gameVisorRefresh');
+      this.openBlankBtn = document.getElementById('gameVisorOpenBlank');
+      this.dock = document.getElementById('gameVisorDock');
+      this.dockToggle = document.getElementById('gameVisorDockToggle');
+      this.dockTabs = document.getElementById('gameVisorDockTabs');
+      this.loader = document.getElementById('gameVisorLoader');
+      this.progressBar = document.getElementById('gameVisorProgressBar');
+
+      if (!this.container || !this.overlay || !this.iframe || !this.dock || !this.dockToggle || !this.dockTabs || !this.loader || !this.progressBar) return;
+
+      this.overlay.addEventListener('click', () => this.minimize(true));
+      this.closeBtn.addEventListener('click', () => this.close());
+      this.minimizeBtn.addEventListener('click', () => this.minimize(true));
+      this.fullscreenBtn.addEventListener('click', () => this.toggleFullscreen());
+      this.refreshBtn?.addEventListener('click', (e) => { e.stopPropagation(); this.refresh(); });
+      this.openBlankBtn?.addEventListener('click', (e) => { e.stopPropagation(); this.openInBlank(); });
+      this.dockToggle.addEventListener('click', () => this.toggleDock());
+
+      this.iframe.addEventListener('load', () => {
+        this.completeLoading();
+      });
+
+
+      this.titlebar.addEventListener('pointerdown', (e) => {
+        if (e.target.closest('.mac-btn')) return;
+        if (this.container.classList.contains('minimized')) return;
+        this.isDragCandidate = true;
+        this.dragStartX = e.clientX;
+        this.dragStartY = e.clientY;
+        const rect = this.container.getBoundingClientRect();
+        this.dragOffsetX = e.clientX - rect.left;
+        this.dragOffsetY = e.clientY - rect.top;
+        this.container.setPointerCapture?.(e.pointerId);
+      });
+
+      document.addEventListener('pointermove', (e) => {
+        if (this.isDragCandidate && !this.isDragging) {
+          const dx = e.clientX - this.dragStartX;
+          const dy = e.clientY - this.dragStartY;
+          if (Math.hypot(dx, dy) > 8) {
+            this.isDragging = true;
+            this.isDragCandidate = false;
+          }
+        }
+        if (!this.isDragging) return;
+        const x = e.clientX - this.dragOffsetX;
+        const y = e.clientY - this.dragOffsetY;
+        const maxX = window.innerWidth - this.container.offsetWidth - 8;
+        const maxY = window.innerHeight - this.container.offsetHeight - 8;
+        this.container.style.left = `${Math.max(8, Math.min(maxX, x))}px`;
+        this.container.style.top = `${Math.max(8, Math.min(maxY, y))}px`;
+        this.container.style.transform = 'none';
+      });
+
+      document.addEventListener('pointerup', () => {
+        this.isDragging = false;
+        this.isDragCandidate = false;
+      });
+
+      document.addEventListener('fullscreenchange', () => {
+        if (!document.fullscreenElement) {
+          this.container.classList.remove('fullscreened');
+          this.fullscreenBtn.classList.remove('active');
+          return;
+        }
+        this.container.classList.add('fullscreened');
+        this.fullscreenBtn.classList.add('active');
+      });
+
+      this.loadTabsFromStorage();
+      this.renderDock();
+    },
+
+    makeTabId(url) {
+      return `gv-${btoa(url).replace(/=/g, '')}`;
+    },
+
+    addTab(url, name) {
+      const existing = this.tabs.find((t) => t.url === url);
+      if (existing) {
+        this.activeTabId = existing.id;
+        this.renderDock();
+        return existing;
+      }
+
+      const tab = { id: this.makeTabId(url), url, name, loaded: false };
+      this.tabs.push(tab);
+      this.activeTabId = tab.id;
+      this.saveTabsToStorage();
+      this.renderDock();
+      return tab;
+    },
+
+    open(url, name = 'Game') {
+      if (!this.container || !this.iframe) return;
+      const tab = this.addTab(url, name);
+      this.container.classList.remove('minimized');
+      this.container.classList.add('open');
+      this.overlay.classList.add('visible');
+      this.container.style.left = '';
+      this.container.style.top = '';
+      this.container.style.transform = 'translateX(-50%) translateY(0) scale(1)';
+      this.titleEl.textContent = tab.name;
+      this.startLoading();
+      this.loadTabUrl(tab.url);
+      tab.loaded = true;
+      this.saveTabsToStorage();
+      this.renderDock();
+    },
+
+    isLikelyHtmlUrl(url) {
+      try {
+        const parsed = new URL(url, window.location.href);
+        const path = parsed.pathname.toLowerCase();
+        if (path.endsWith('/') || path.endsWith('.html') || path.endsWith('.htm')) return true;
+        // if there's no explicit extension, it may still be directory-based page
+        const lastSegment = path.split('/').pop() || '';
+        return lastSegment.length > 0 && !lastSegment.includes('.') && !path.endsWith('/');
+      } catch (e) {
+        return false;
+      }
+    },
+
+    buildHtmlBlobHtml(rawHtml, baseUrl) {
+      const baseTag = `<base href="${this.escapeHtml(baseUrl)}" />`;
+      if (/<head[^>]*>/i.test(rawHtml)) {
+        return rawHtml.replace(/<head([^>]*)>/i, (all, attr) => `<head${attr}>${baseTag}`);
+      }
+      return `${baseTag}${rawHtml}`;
+    },
+
+    escapeHtml(str) {
+      return String(str).replace(/[&<>"]+/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c] || c));
+    },
+
+    getBaseUrl(url) {
+      try {
+        const parsed = new URL(url, window.location.href);
+        if (parsed.pathname.endsWith('/')) return parsed.href;
+        const path = parsed.pathname;
+        const idx = path.lastIndexOf('/');
+        if (idx < 0) return parsed.origin + '/';
+        parsed.pathname = path.slice(0, idx + 1);
+        parsed.search = '';
+        parsed.hash = '';
+        return parsed.href;
+      } catch (e) {
+        return window.location.href;
+      }
+    },
+
+    revokeBlob() {
+      if (this.currentBlobUrl) {
+        URL.revokeObjectURL(this.currentBlobUrl);
+        this.currentBlobUrl = null;
+      }
+    },
+
+    async loadTabUrl(rawUrl) {
+      if (!this.iframe) return;
+      this.revokeBlob();
+      const absoluteUrl = new URL(rawUrl, window.location.href).href;
+      if (!this.isLikelyHtmlUrl(absoluteUrl)) {
+        this.iframe.src = absoluteUrl;
+        return;
+      }
+
+      try {
+        const response = await fetch(absoluteUrl, { cache: 'reload', mode: 'cors' });
+        if (!response.ok) throw new Error(`Fetch failed with ${response.status}`);
+        const text = await response.text();
+        const blobData = this.buildHtmlBlobHtml(text, this.getBaseUrl(absoluteUrl));
+        const blob = new Blob([blobData], { type: 'text/html' });
+        const blobUrl = URL.createObjectURL(blob);
+        this.currentBlobUrl = blobUrl;
+        this.iframe.src = blobUrl;
+      } catch (e) {
+        console.warn('gameVisor: HTML proxy fallback failed, using direct iframe.src', e);
+        this.iframe.src = absoluteUrl;
+      }
+    },
+
+    refresh() {
+      const tab = this.tabs.find((t) => t.id === this.activeTabId);
+      if (!tab) return;
+      this.startLoading();
+      this.loadTabUrl(tab.url);
+    },
+
+    openInBlank() {
+      const tab = this.tabs.find((t) => t.id === this.activeTabId);
+      if (!tab) return;
+      const opened = window.open('about:blank', '_blank');
+      if (!opened) return;
+
+      const srcUrl = this.iframe?.src || new URL(tab.url, window.location.href).href;
+      opened.document.open();
+      opened.document.write(`<!DOCTYPE html><html><head><meta charset="UTF-8"><title>${this.escapeHtml(tab.name || 'Game')}</title><style>html,body{margin:0;height:100%;overflow:hidden;background:#000;}iframe{border:0;width:100%;height:100%;}</style></head><body><iframe src="${this.escapeHtml(srcUrl)}" allowfullscreen allow="autoplay; picture-in-picture; fullscreen; clipboard-write"></iframe></body></html>`);
+      opened.document.close();
+    },
+
+    close() {
+      if (!this.container || !this.overlay || !this.iframe) return;
+      if (!this.activeTabId) return;
+
+      // Exit fullscreen if needed first, then close cleanly.
+      if (document.fullscreenElement) {
+        document.exitFullscreen().catch(() => {});
+      }
+
+      this.tabs = this.tabs.filter((t) => t.id !== this.activeTabId);
+      this.activeTabId = null;
+
+      this.overlay.classList.remove('visible');
+      this.container.classList.remove('open', 'minimized');
+      this.container.classList.remove('fullscreened');
+      this.container.style.transform = 'translateX(-50%) translateY(-12px) scale(0.96)';
+      this.revokeBlob();
+      this.iframe.src = 'about:blank';
+      this.titleEl.textContent = 'Game';
+      this.stopLoading();
+
+      this.saveTabsToStorage();
+      if (this.tabs.length) {
+        this.showDock();
+      } else {
+        this.hideDock();
+      }
+      this.renderDock();
+    },
+
+    minimize(isViaOverlay = false) {
+      if (!this.container || !this.dock) return;
+      if (document.fullscreenElement) {
+        document.exitFullscreen().catch(() => {});
+        return;
+      }
+      if (!this.activeTabId) return;
+
+      this.container.classList.remove('open');
+      this.container.classList.add('minimized');
+      this.overlay.classList.remove('visible');
+      this.showDock();
+      this.renderDock();
+    },
+
+    restoreTab(tabId) {
+      const tab = this.tabs.find((t) => t.id === tabId);
+      if (!tab) return;
+      this.activeTabId = tab.id;
+      this.container.classList.remove('minimized');
+      this.container.classList.add('open');
+      this.overlay.classList.add('visible');
+      this.titleEl.textContent = tab.name;
+      if (!tab.loaded) {
+        this.startLoading();
+        this.loadTabUrl(tab.url);
+        tab.loaded = true;
+      } else {
+        if (!this.iframe.src || this.iframe.src === 'about:blank') {
+          this.loadTabUrl(tab.url);
+        }
+      }
+      this.saveTabsToStorage();
+      this.hideDock();
+      this.renderDock();
+    },
+
+    startLoading() {
+      if (!this.loader || !this.progressBar) return;
+      this.loader.classList.add('visible');
+      this.loader.classList.remove('hidden');
+      this.progressValue = 0;
+      this.progressBar.style.width = '0%';
+      clearInterval(this.progressTimer);
+      this.progressTimer = setInterval(() => {
+        if (this.progressValue < 90) {
+          this.progressValue += Math.max(1, Math.random() * 7);
+          if (this.progressValue > 90) this.progressValue = 90;
+          this.progressBar.style.width = `${Math.floor(this.progressValue)}%`;
+        }
+      }, 150);
+    },
+
+    completeLoading() {
+      if (!this.loader || !this.progressBar) return;
+      clearInterval(this.progressTimer);
+      this.progressValue = 100;
+      this.progressBar.style.width = '100%';
+      setTimeout(() => {
+        this.loader.classList.remove('visible');
+        this.loader.classList.add('hidden');
+        this.progressBar.style.width = '0%';
+      }, 250);
+    },
+
+    stopLoading() {
+      if (!this.loader || !this.progressBar) return;
+      clearInterval(this.progressTimer);
+      this.loader.classList.remove('visible');
+      this.loader.classList.add('hidden');
+      this.progressBar.style.width = '0%';
+    },
+
+    toggleFullscreen() {
+      if (!this.container) return;
+      if (this.container.classList.contains('fullscreened') || document.fullscreenElement) {
+        document.exitFullscreen().catch(() => {});
+        return;
+      }
+      this.container.requestFullscreen?.().catch(() => {});
+    },
+
+    toggleDock() {
+      if (!this.dock) return;
+      const isCollapsed = this.dock.classList.contains('collapsed');
+      this.dock.classList.toggle('collapsed', !isCollapsed);
+      const toggleButton = this.dockToggle;
+      if (toggleButton) {
+        toggleButton.textContent = isCollapsed ? '«' : '»';
+      }
+    },
+
+    showDock() {
+      if (!this.dock) return;
+      this.dock.classList.remove('collapsed');
+      this.dock.classList.add('visible');
+      this.dock.classList.remove('hidden');
+      if (this.dockToggle) this.dockToggle.textContent = '«';
+    },
+
+    hideDock() {
+      if (!this.dock) return;
+      this.dock.classList.add('collapsed');
+      if (this.dockToggle) this.dockToggle.textContent = '»';
+    },
+
+    saveTabsToStorage() {
+      try {
+        localStorage.setItem('gameVisorTabs', JSON.stringify(this.tabs.map((t) => ({ id: t.id, url: t.url, name: t.name, loaded: false }))));
+        localStorage.setItem('gameVisorActiveTabId', this.activeTabId ?? '');
+      } catch (e) {
+        // localStorage may not be available
+      }
+    },
+
+    loadTabsFromStorage() {
+      try {
+        const saved = localStorage.getItem('gameVisorTabs');
+        const activeId = localStorage.getItem('gameVisorActiveTabId');
+        if (saved) {
+          this.tabs = JSON.parse(saved) || [];
+          this.activeTabId = activeId || (this.tabs.length ? this.tabs[this.tabs.length - 1].id : null);
+          this.tabs = this.tabs.map((t) => ({ ...t, loaded: false }));
+        }
+      } catch (e) {
+        this.tabs = [];
+        this.activeTabId = null;
+      }
+      if (this.tabs.length) {
+        this.dock.classList.add('visible');
+        this.dock.classList.remove('hidden');
+      } else {
+        this.dock.classList.remove('visible');
+        this.dock.classList.add('hidden');
+      }
+    },
+
+    renderDock() {
+      if (!this.dock || !this.dockTabs) return;
+      this.dockTabs.innerHTML = '';
+      if (!this.tabs.length) {
+        this.dock.classList.remove('visible');
+        this.dock.classList.add('hidden');
+        return;
+      }
+
+      this.tabs.forEach((tab) => {
+        const tabBtn = document.createElement('div');
+        tabBtn.className = `game-visor-dock-tab${tab.id === this.activeTabId ? ' active' : ''}`;
+        tabBtn.setAttribute('data-tab-id', tab.id);
+        tabBtn.setAttribute('role', 'button');
+        tabBtn.setAttribute('tabindex', '0');
+
+        const titleEl = document.createElement('span');
+        titleEl.className = 'game-visor-dock-tab-title';
+        titleEl.textContent = tab.name;
+
+        const closeEl = document.createElement('button');
+        closeEl.className = 'game-visor-dock-tab-close';
+        closeEl.setAttribute('aria-label', `Close ${tab.name}`);
+        closeEl.textContent = '×';
+        closeEl.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const wasActive = this.activeTabId === tab.id;
+          this.tabs = this.tabs.filter((t) => t.id !== tab.id);
+          if (wasActive) {
+            this.activeTabId = null;
+            this.overlay.classList.remove('visible');
+            this.container.classList.remove('open', 'minimized');
+            this.iframe.src = 'about:blank';
+            this.titleEl.textContent = 'Game';
+          }
+          this.saveTabsToStorage();
+          this.renderDock();
+        });
+
+        tabBtn.addEventListener('click', () => {
+          this.restoreTab(tab.id);
+        });
+        tabBtn.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            this.restoreTab(tab.id);
+          }
+        });
+
+        tabBtn.appendChild(titleEl);
+        tabBtn.appendChild(closeEl);
+        this.dockTabs.appendChild(tabBtn);
+      });
+
+      this.dock.classList.add('visible');
+      this.dock.classList.remove('hidden');
+    },
+  };
+
+
   function boot() {
     opening.bind();
     dropdown.init();
     infoPopup.init();
     analyticsGraph.init();
     featured.init();
+    gameVisor.init();
+
+    const browseGridElement = document.getElementById('browseGrid');
+    if (browseGridElement) {
+      browseGridElement.addEventListener('click', (event) => {
+        const tile = event.target.closest('.browse-tile');
+        if (!tile) return;
+        event.preventDefault();
+        const url = tile.dataset.gameUrl || tile.querySelector('.browse-card')?.dataset.gameUrl || tile.querySelector('.browse-card')?.href;
+        const name = tile.querySelector('.browse-card-name')?.textContent?.trim() || 'Game';
+        if (url && url !== '#') {
+          gameVisor.open(url, name);
+        }
+      });
+    }
+
+    document.body.addEventListener('click', (event) => {
+      const featuredPlay = event.target.closest('.featured-play');
+      if (!featuredPlay) return;
+      event.preventDefault();
+      const url = featuredPlay.dataset.gameUrl || featuredPlay.href;
+      const title = featuredPlay.closest('.featured-slide')?.querySelector('.featured-title')?.textContent?.trim() || 'Game';
+      if (url && url !== '#') {
+        gameVisor.open(url, title);
+      }
+    });
+
     grid.render(activeCategory);
     opening.ensureBrowseVisible();
   }

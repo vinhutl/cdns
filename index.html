@@ -6,16 +6,22 @@
   <title>sienna.</title>
   <link rel="icon" href="/favicon.ico" type="image/x-icon" />
   <link rel="shortcut icon" href="/favicon.ico" type="image/x-icon" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet" />
   <link href="sienna.css" rel="stylesheet" />
 </head>
 <body>
+
+  <!-- Grain texture overlay for depth -->
+  <div class="grain-overlay" aria-hidden="true"></div>
 
   <canvas id="particleCanvas"></canvas>
   <div id="sidebar-container"></div>
 
   <!-- ══ PAGE 1: LANDING ══ -->
   <section class="page" id="page-landing">
-    <div class="title">sienna.</div>
+    <div class="title" data-text="sienna.">sienna.</div>
 
     <button class="scroll-btn" id="scrollBtn" aria-label="Scroll to browse">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
@@ -29,6 +35,7 @@
   <section class="page" id="page-browse">
     <div class="browse-inner" id="browseInner">
 
+      <!-- Heading + dropdown -->
       <div class="browse-heading">
         <span class="browse-heading-static">You are currently viewing</span>
 
@@ -53,6 +60,19 @@
         </div>
       </div>
 
+      <!-- Search bar (new) -->
+      <div class="browse-search-wrap">
+        <div class="browse-search-container">
+          <svg class="browse-search-icon" viewBox="0 0 24 24" fill="none"
+               stroke="currentColor" stroke-width="2"
+               stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+          </svg>
+          <input class="browse-search" id="browseSearch"
+                 type="search" placeholder="Search…" autocomplete="off" spellcheck="false" />
+        </div>
+      </div>
+
       <!-- Featured carousel -->
       <div class="featured" id="featured">
         <button class="featured-arrow left" id="featuredPrev" aria-label="Previous featured">◀</button>
@@ -62,6 +82,9 @@
         <button class="featured-arrow right" id="featuredNext" aria-label="Next featured">▶</button>
       </div>
       <div class="featured-dots" id="featuredDots" aria-label="Featured navigation dots"></div>
+
+      <!-- Grid section label -->
+      <div class="grid-section-label">All titles</div>
 
       <!-- Grid — populated by JS -->
       <div class="browse-grid" id="browseGrid"></div>
@@ -105,23 +128,6 @@
     </div>
 
     <div class="popup-graph">
-      <!--
-        SITE VISIT MODULE — future feature (not yet active)
-        ────────────────────────────────────────────────────
-        Renders a ghosted placeholder sparkline. When live, swap
-        generatePlaceholderData() for a fetch to /api/analytics/visits.
-
-        Planned data shape:  { date: "YYYY-MM-DD", visits: number }[]
-
-        Planned features:
-          - 7d / 30d / 90d range toggle
-          - Hover tooltip: visit count + date
-          - Delta % vs previous period
-          - Peak day highlight
-          - CSV export
-
-        Status: awaiting analytics pipeline + data retention policy approval.
-      -->
       <canvas id="graphCanvas"></canvas>
       <div class="popup-graph-overlay">
         <div class="popup-graph-label">In Development</div>
@@ -131,12 +137,84 @@
     <div class="popup-footer">made with ❤️ by yellowdevelopmnt</div>
   </div>
 
+  <!-- ══ GAME VIEWER WINDOW ── TO BOTTOM SO FIXED/OVERLAY AREN'T NESTED INSIDE INFO PANEL -->
+  <div id="gameVisorOverlay" class="game-visor-overlay" aria-hidden="true"></div>
+  <div id="gameVisor" class="game-visor" role="dialog" aria-modal="true" aria-label="Game window">
+    <div class="game-visor-titlebar" id="gameVisorTitlebar">
+      <div class="mac-controls">
+        <button class="mac-btn red" id="gameVisorClose" type="button" aria-label="Close game window"></button>
+        <button class="mac-btn yellow" id="gameVisorMinimize" type="button" aria-label="Minimize or restore game window"></button>
+        <button class="mac-btn green" id="gameVisorFullscreen" type="button" aria-label="Toggle fullscreen"></button>
+      </div>
+      <div class="game-visor-title" id="gameVisorTitle">Game</div>
+      <div class="game-visor-actions">
+        <button id="gameVisorRefresh" class="game-visor-action-btn" type="button" aria-label="Refresh game">⟳</button>
+        <button id="gameVisorOpenBlank" class="game-visor-action-btn" type="button" aria-label="Open game in new about:blank tab">⧉</button>
+      </div>
+    </div>
+    <div id="gameVisorLoader" class="game-visor-loader hidden" aria-hidden="true">
+      <div class="game-visor-progress" aria-label="Loading progress bar">
+        <div id="gameVisorProgressBar" class="game-visor-progress-bar"></div>
+      </div>
+      <img src="loading.gif" alt="Loading" class="game-visor-loader-img" />
+    </div>
+    <iframe id="gameVisorIframe" class="game-visor-iframe" src="" frameborder="0" allowfullscreen allow="autoplay; picture-in-picture; fullscreen; clipboard-write"></iframe>
+  </div>
+
+  <div id="gameVisorDock" class="game-visor-dock hidden" aria-label="Game tabs">
+    <button id="gameVisorDockToggle" class="game-visor-dock-toggle" aria-label="Toggle game tabs">«</button>
+    <div id="gameVisorDockTabs" class="game-visor-dock-tabs"></div>
+  </div>
+
+  <!-- ══ INLINE ENHANCEMENT SCRIPT ─═ -->
+  <script>
+    /* ── Scroll button ── */
+    document.getElementById('scrollBtn')?.addEventListener('click', () => {
+      document.getElementById('page-browse')?.scrollIntoView({ behavior: 'smooth' });
+    });
+
+    /* ── Browse reveal on scroll ── */
+    const browseInner = document.getElementById('browseInner');
+    if (browseInner) {
+      const obs = new IntersectionObserver(([entry]) => {
+        if (entry.isIntersecting) {
+          browseInner.classList.add('revealed');
+          obs.disconnect();
+        }
+      }, { threshold: 0.05 });
+      obs.observe(browseInner);
+    }
+
+    /* ── Search filter ──
+       night.js wraps each entry as:
+         <div class="browse-tile">
+           <a class="browse-card" href="…"><img …></a>
+           <div class="browse-card-name">Name</div>
+         </div>
+       We show/hide the whole tile so the card image always stays visible.
+    ── */
+    document.getElementById('browseSearch')?.addEventListener('input', function () {
+      const q = this.value.trim().toLowerCase();
+      document.querySelectorAll('.browse-tile').forEach(tile => {
+        const name = (tile.querySelector('.browse-card-name')?.textContent || '').toLowerCase();
+        tile.style.display = (!q || name.includes(q)) ? '' : 'none';
+      });
+    });
+
+    /* Re-apply search when night.js replaces grid content */
+    const browseGrid = document.getElementById('browseGrid');
+    if (browseGrid) {
+      new MutationObserver(() => {
+        const searchEl = document.getElementById('browseSearch');
+        if (searchEl && searchEl.value.trim()) searchEl.dispatchEvent(new Event('input'));
+      }).observe(browseGrid, { childList: true, subtree: true });
+    }
+  </script>
+
   <script src="mages.js"></script>
   <script src="apps.js"></script>
   <script src="sienna.js"></script>
   <script src="night.js"></script>
-  <script src="static/js/theme.js"></script>
-  <script src="static/js/cloak.js"></script>
 
 </body>
 </html>

@@ -1,9 +1,78 @@
-/** Games under /mages (each folder with index.html). Regenerate: node scripts/generate-mages-list.js */
 window.MAGES_GAMES = [
+  {
+    "name": "gn-math",
+    "image": "icons/gnmath.webp",
+    "url": "gnmath/index.html"
+  },
+  {
+    "name": "BuildNow.gg",
+    "image": "icons/buildnowgg.webp",
+    "url": "buildnowgg/index.html"
+  },
+  {
+    "name": "Hollow Knight",
+    "image": "icons/hollowknight.webp",
+    "url": "hollowknight/index.html"
+  },
+  {
+    "name": "Hollow Knight: Silksong",
+    "image": "icons/hollowknightsilksong.webp",
+    "url": "hollowknightsilksong/index.html"
+  },
+  {
+    "name": "Hollow Knight: Fool's Song",
+    "image": "icons/hollowknightfs.webp",
+    "url": "hollowknightfs/index.html"
+  },
+  {
+    "name": "Hollow Knight: Silksong Beta Demake",
+    "image": "icons/hollowknightssbd.webp",
+    "url": "hollowknightssbd/index.html"
+  },
+  {
+    "name": "Hungry knight",
+    "image": "icons/hungryknight.webp",
+    "url": "hungryknight/index.html"
+  },
+  {
+    "name": "Celeste Classic",
+    "image": "icons/celesteclassic.webp",
+    "url": "celesteclassic/index.html"
+  },
+  {
+    "name": "Celeste Classic 2",
+    "image": "icons/celesteclassic2.webp",
+    "url": "celesteclassic2/index.html"
+  },
+  {
+    "name": "Celeste",
+    "image": "icons/celeste.webp",
+    "url": "celeste/index.html"
+  },
+  {
+    "name": "Cuphead",
+    "image": "icons/cuphead.webp",
+    "url": "cuphead/index.html"
+  },
+  {
+    "name": "Bendy and the Ink Machine",
+    "image": "icons/bendyink.webp",
+    "url": "bendyink/index.html"
+  },
   {
     "name": "1",
     "image": "icons/1.webp",
     "url": "1/index.html"
+  },
+  {
+    "name": "Backrooms",
+    "image": "icons/backrooms.webp",
+    "url": "backrooms/index.html"
+  },
+  {
+    "name": "Appel",
+    "image": "icons/appel.webp",
+    "url": "appel/index.html"
   },
   {
     "name": "13 Days in Hell",
@@ -31,9 +100,14 @@ window.MAGES_GAMES = [
     "url": "3nl/index.html"
   },
   {
-    "name": "60 S Burger Run",
+    "name": "60s Burger Run",
     "image": "icons/60sburgerrun.webp",
     "url": "60sburgerrun/index.html"
+  },
+  {
+    "name": "60s Santa Run",
+    "image": "icons/60ssantarun.webp",
+    "url": "60ssantarun/index.html"
   },
   {
     "name": "9007199254740992",
@@ -121,14 +195,39 @@ window.MAGES_GAMES = [
     "url": "badicecream3/index.html"
   },
   {
-    "name": "Bad Piggies",
-    "image": "icons/badpiggies.webp",
-    "url": "badpiggies/index.html"
+    "name": "Undertale Yellow",
+    "image": "icons/undertaleyellow.webp",
+    "url": "undertaleyellow/index.html"
+  },
+  {
+    "name": "Undertale 10th anniversary",
+    "image": "icons/undertale10thanniversary.webp",
+    "url": "undertale10thanniversary/index.html"
+  },
+  {
+    "name": "Deltatraveler",
+    "image": "icons/deltatraveler.webp",
+    "url": "deltatraveler/index.html"
   },
   {
     "name": "Bad Time Simulator",
     "image": "icons/badtimesimulator.webp",
     "url": "badtimesimulator/index.html"
+  },
+  {
+    "name": "Bad Monday Simulator",
+    "image": "icons/badmondaysim.webp",
+    "url": "badmondaysim/index.html"
+  },
+  {
+    "name": "Unfair Dyne",
+    "image": "icons/unfairdyne.webp",
+    "url": "unfairdyne/index.html"
+  },
+  {
+    "name": "Bad Piggies",
+    "image": "icons/badpiggies.webp",
+    "url": "badpiggies/index.html"
   },
   {
     "name": "Ballistic Chickens",
@@ -149,6 +248,21 @@ window.MAGES_GAMES = [
     "name": "Basket Random",
     "image": "icons/basketrandom.webp",
     "url": "basketrandom/index.html"
+  },
+  {
+    "name": "Boxing Random",
+    "image": "icons/boxingrandom.webp",
+    "url": "boxingrandom/index.html"
+  },
+  {
+    "name": "Soccer random",
+    "image": "icons/soccerrandom.webp",
+    "url": "soccerrandom/index.html"
+  },
+  {
+    "name": "Volley random",
+    "image": "icons/volleyrandom.webp",
+    "url": "volleyrandom/index.html"
   },
   {
     "name": "Big Red Button",
@@ -226,11 +340,6 @@ window.MAGES_GAMES = [
     "url": "bongocat/index.html"
   },
   {
-    "name": "Boxing Random",
-    "image": "icons/boxingrandom.webp",
-    "url": "boxingrandom/index.html"
-  },
-  {
     "name": "Breaking the Bank",
     "image": "icons/breakingthebank.webp",
     "url": "breakingthebank/index.html"
@@ -249,16 +358,6 @@ window.MAGES_GAMES = [
     "name": "Cat 2048",
     "image": "icons/cat2048.webp",
     "url": "cat2048/index.html"
-  },
-  {
-    "name": "Celeste Classic",
-    "image": "icons/celesteclassic.webp",
-    "url": "celesteclassic/index.html"
-  },
-  {
-    "name": "Celeste Classic 2",
-    "image": "icons/celesteclassic2.webp",
-    "url": "celesteclassic2/index.html"
   },
   {
     "name": "Cell Machine",
@@ -311,7 +410,7 @@ window.MAGES_GAMES = [
     "url": "cookieclicker/index.html"
   },
   {
-    "name": "Cool Brain Rot Clicker",
+    "name": "Cool Brainrot Clicker",
     "image": "icons/coolbrainrotclicker.webp",
     "url": "coolbrainrotclicker/index.html"
   },
@@ -361,7 +460,7 @@ window.MAGES_GAMES = [
     "url": "crossyroad/index.html"
   },
   {
-    "name": "Csgo Clicker",
+    "name": "CSGO Clicker",
     "image": "icons/csgoclicker.webp",
     "url": "csgoclicker/index.html"
   },
@@ -401,7 +500,7 @@ window.MAGES_GAMES = [
     "url": "dealornodeal/index.html"
   },
   {
-    "name": "Death Run 3 D",
+    "name": "Death Run 3d",
     "image": "icons/deathrun3d.webp",
     "url": "deathrun3d/index.html"
   },
@@ -451,87 +550,87 @@ window.MAGES_GAMES = [
     "url": "doom64/index.html"
   },
   {
-    "name": "Doomwasm",
+    "name": "Doom WASM",
     "image": "icons/doomwasm.webp",
     "url": "doomwasm/index.html"
   },
   {
-    "name": "Driftboss",
+    "name": "Drift Boss",
     "image": "icons/driftboss.webp",
     "url": "driftboss/index.html"
   },
   {
-    "name": "Driftbus",
+    "name": "Drift Bus",
     "image": "icons/driftbus.webp",
     "url": "driftbus/index.html"
   },
   {
-    "name": "Driftmania",
+    "name": "Drift Mania",
     "image": "icons/driftmania.webp",
     "url": "driftmania/index.html"
   },
   {
-    "name": "Drivemad",
+    "name": "Drive mad",
     "image": "icons/drivemad.webp",
     "url": "drivemad/index.html"
   },
   {
-    "name": "Drivingforce 4",
+    "name": "Driving force 4",
     "image": "icons/drivingforce4.webp",
     "url": "drivingforce4/index.html"
   },
   {
-    "name": "Duckhunt",
+    "name": "Duckhunt JS",
     "image": "icons/duckhunt.webp",
     "url": "duckhunt/index.html"
   },
   {
-    "name": "Ducklife 1",
+    "name": "Duck life 1",
     "image": "icons/ducklife1.webp",
     "url": "ducklife1/index.html"
   },
   {
-    "name": "Ducklife 2",
+    "name": "Duck life 2",
     "image": "icons/ducklife2.webp",
     "url": "ducklife2/index.html"
   },
   {
-    "name": "Ducklife 4",
+    "name": "Duck life 4",
     "image": "icons/ducklife4.webp",
     "url": "ducklife4/index.html"
   },
   {
-    "name": "Ducklife 5",
+    "name": "Duck life 5",
     "image": "icons/ducklife5.webp",
     "url": "ducklife5/index.html"
   },
   {
-    "name": "Dukenukem 2",
+    "name": "Duke nukem 2",
     "image": "icons/dukenukem2.webp",
     "url": "dukenukem2/index.html"
   },
   {
-    "name": "Earntodie",
+    "name": "Earn to die",
     "image": "icons/earntodie.webp",
     "url": "earntodie/index.html"
   },
   {
-    "name": "Eggycar",
+    "name": "Eggy car",
     "image": "icons/eggycar.webp",
     "url": "eggycar/index.html"
   },
   {
-    "name": "Eldenringgb",
+    "name": "Elden Ring GB",
     "image": "icons/eldenringgb.webp",
     "url": "eldenringgb/index.html"
   },
   {
-    "name": "Escapingtheprison",
+    "name": "Escaping the prison",
     "image": "icons/escapingtheprison.webp",
     "url": "escapingtheprison/index.html"
   },
   {
-    "name": "Evilglitch",
+    "name": "Evil Glitch",
     "image": "icons/evilglitch.webp",
     "url": "evilglitch/index.html"
   },
@@ -541,74 +640,84 @@ window.MAGES_GAMES = [
     "url": "exo/index.html"
   },
   {
-    "name": "Factoryballs",
+    "name": "Factory balls",
     "image": "icons/factoryballs.webp",
     "url": "factoryballs/index.html"
   },
   {
-    "name": "Factoryballsforever",
+    "name": "Factory balls forever",
     "image": "icons/factoryballsforever.webp",
     "url": "factoryballsforever/index.html"
   },
   {
-    "name": "Fallheroesknockout",
+    "name": "Fall heroes knockout",
     "image": "icons/fallheroesknockout.webp",
     "url": "fallheroesknockout/index.html"
   },
   {
-    "name": "Fancypantsadventures",
+    "name": "Fancy pants adventures",
     "image": "icons/fancypantsadventures.webp",
     "url": "fancypantsadventures/index.html"
   },
   {
-    "name": "Fancypantsadventures 2",
+    "name": "Fancy pants adventures 2",
     "image": "icons/fancypantsadventures2.webp",
     "url": "fancypantsadventures2/index.html"
   },
   {
-    "name": "Farmercraft",
+    "name": "Farmer craft",
     "image": "icons/farmercraft.webp",
     "url": "farmercraft/index.html"
   },
   {
-    "name": "Fastfoodrush",
+    "name": "Fast Food Rush",
     "image": "icons/fastfoodrush.webp",
     "url": "fastfoodrush/index.html"
   },
   {
-    "name": "Finalninja",
+    "name": "Final Ninja",
     "image": "icons/finalninja.webp",
     "url": "finalninja/index.html"
   },
   {
-    "name": "Findme",
+    "name": "Find me",
     "image": "icons/findme.webp",
     "url": "findme/index.html"
   },
   {
-    "name": "Fireboywatergirl",
+    "name": "Fireboy and Watergirl",
     "image": "icons/fireboywatergirl.webp",
     "url": "fireboywatergirl/index.html"
   },
   {
-    "name": "Fireboywatergirl 2",
+    "name": "Fireboy and Watergirl 2",
     "image": "icons/fireboywatergirl2.webp",
     "url": "fireboywatergirl2/index.html"
   },
   {
-    "name": "Fireboywatergirl 3",
+    "name": "Fireboy and Watergirl 3",
     "image": "icons/fireboywatergirl3.webp",
     "url": "fireboywatergirl3/index.html"
   },
   {
-    "name": "Fireboywatergirl 4",
+    "name": "Fireboy and Watergirl 4",
     "image": "icons/fireboywatergirl4.webp",
     "url": "fireboywatergirl4/index.html"
   },
   {
-    "name": "Fivenightsatwinstons",
+    "name": "Five Nights at Winstons",
     "image": "icons/fivenightsatwinstons.webp",
     "url": "fivenightsatwinstons/index.html"
+  },
+  {
+    "name": "Five Nights at Epsteins",
+    "image": "icons/fnae.webp",
+    "url": "fnae/index.html"
+  },
+  {
+    "name": "A Bite at Freddys",
+    "image": "icons/abiteatfreddys.webp",
+    "url": "abiteatfreddys/index.html"
   },
   {
     "name": "Flappy 2048",
@@ -616,37 +725,37 @@ window.MAGES_GAMES = [
     "url": "flappy2048/index.html"
   },
   {
-    "name": "Flappybird",
+    "name": "Flappy bird",
     "image": "icons/flappybird.webp",
     "url": "flappybird/index.html"
   },
   {
-    "name": "Flappybirdbounce",
+    "name": "Flappy bird bounce",
     "image": "icons/flappybirdbounce.webp",
     "url": "flappybirdbounce/index.html"
   },
   {
-    "name": "Flappycopter",
+    "name": "Flappy copter",
     "image": "icons/flappycopter.webp",
     "url": "flappycopter/index.html"
   },
   {
-    "name": "Flappydino",
+    "name": "Flappy dino",
     "image": "icons/flappydino.webp",
     "url": "flappydino/index.html"
   },
   {
-    "name": "Flappyduck",
+    "name": "Flappy duck",
     "image": "icons/flappyduck.webp",
     "url": "flappyduck/index.html"
   },
   {
-    "name": "Flashflappy",
+    "name": "Flash flappy",
     "image": "icons/flashflappy.webp",
     "url": "flashflappy/index.html"
   },
   {
-    "name": "Fnafgb",
+    "name": "FNAF GB",
     "image": "icons/fnafgb.webp",
     "url": "fnafgb/index.html"
   },
@@ -656,42 +765,47 @@ window.MAGES_GAMES = [
     "url": "frogger/index.html"
   },
   {
-    "name": "Fruitninja",
+    "name": "Fruit ninja",
     "image": "icons/fruitninja.webp",
     "url": "fruitninja/index.html"
   },
   {
-    "name": "Fryingnemo",
+    "name": "Frying nemo",
     "image": "icons/fryingnemo.webp",
     "url": "fryingnemo/index.html"
   },
   {
-    "name": "Funnyballgame",
+    "name": "Funny ball game",
     "image": "icons/funnyballgame.webp",
     "url": "funnyballgame/index.html"
   },
   {
-    "name": "Funnyshooter",
+    "name": "Funny shooter",
     "image": "icons/funnyshooter.webp",
     "url": "funnyshooter/index.html"
   },
   {
-    "name": "Geometrydash",
+    "name": "Geometry dash",
     "image": "icons/geometrydash.webp",
     "url": "geometrydash/index.html"
   },
   {
-    "name": "Geometryrash",
+    "name": "Geometry rash",
     "image": "icons/geometryrash.webp",
     "url": "geometryrash/index.html"
   },
   {
-    "name": "Gimmetheairpod",
+    "name": "Geometry Vibes",
+    "image": "icons/geometryvibes.webp",
+    "url": "geometryvibes/index.html"
+  },
+  {
+    "name": "Gimme the airpod",
     "image": "icons/gimmetheairpod.webp",
     "url": "gimmetheairpod/index.html"
   },
   {
-    "name": "Glassbridgeobby",
+    "name": "Glass bridge obby",
     "image": "icons/glassbridgeobby.webp",
     "url": "glassbridgeobby/index.html"
   },
@@ -706,62 +820,62 @@ window.MAGES_GAMES = [
     "url": "glassworks/index.html"
   },
   {
-    "name": "Gnmath",
-    "image": "icons/gnmath.webp",
-    "url": "gnmath/index.html"
-  },
-  {
     "name": "Goldeneye",
     "image": "icons/goldeneye.webp",
     "url": "goldeneye/index.html"
   },
   {
-    "name": "Googlefeud",
+    "name": "Google feud",
     "image": "icons/googlefeud.webp",
     "url": "googlefeud/index.html"
   },
   {
-    "name": "Googlesnake",
+    "name": "Google snake",
     "image": "icons/googlesnake.webp",
     "url": "googlesnake/index.html"
   },
   {
-    "name": "Grandtheftauto",
+    "name": "Grand theft auto",
     "image": "icons/grandtheftauto.webp",
     "url": "grandtheftauto/index.html"
   },
   {
-    "name": "Grandtheftauto 2",
+    "name": "Grand theft auto 2",
     "image": "icons/grandtheftauto2.webp",
     "url": "grandtheftauto2/index.html"
   },
   {
-    "name": "Grandtheftauto 3",
+    "name": "Grand theft auto 3",
     "image": "icons/grandtheftauto3.webp",
     "url": "grandtheftauto3/index.html"
   },
   {
-    "name": "Grandtheftgrotto",
+    "name": "Grand theft grotto",
     "image": "icons/grandtheftgrotto.webp",
     "url": "grandtheftgrotto/index.html"
   },
   {
-    "name": "Grandtruckismo",
+    "name": "Driver",
+    "image": "icons/driver.webp",
+    "url": "driver/index.html"
+  },
+  {
+    "name": "Grand truckismo",
     "image": "icons/grandtruckismo.webp",
     "url": "grandtruckismo/index.html"
   },
   {
-    "name": "Grimacebirthday",
+    "name": "Grimaces Birthday",
     "image": "icons/grimacebirthday.webp",
     "url": "grimacebirthday/index.html"
   },
   {
-    "name": "Grindcraft",
+    "name": "Grind craft",
     "image": "icons/grindcraft.webp",
     "url": "grindcraft/index.html"
   },
   {
-    "name": "Guiltygearx",
+    "name": "Guilty GearX",
     "image": "icons/guiltygearx.webp",
     "url": "guiltygearx/index.html"
   },
@@ -771,27 +885,27 @@ window.MAGES_GAMES = [
     "url": "gummibar/index.html"
   },
   {
-    "name": "Gunbrick",
+    "name": "Gun brick",
     "image": "icons/gunbrick.webp",
     "url": "gunbrick/index.html"
   },
   {
-    "name": "Gunknight",
+    "name": "Gun knight",
     "image": "icons/gunknight.webp",
     "url": "gunknight/index.html"
   },
   {
-    "name": "Gunmayhem",
+    "name": "Gun mayhem",
     "image": "icons/gunmayhem.webp",
     "url": "gunmayhem/index.html"
   },
   {
-    "name": "Gunmayhem 2",
+    "name": "Gun mayhem 2",
     "image": "icons/gunmayhem2.webp",
     "url": "gunmayhem2/index.html"
   },
   {
-    "name": "Gunmayhemredux",
+    "name": "Gun mayhem redux",
     "image": "icons/gunmayhemredux.webp",
     "url": "gunmayhemredux/index.html"
   },
@@ -801,7 +915,7 @@ window.MAGES_GAMES = [
     "url": "hackertype/index.html"
   },
   {
-    "name": "Halflife 2",
+    "name": "Half life 2",
     "image": "icons/halflife2.webp",
     "url": "halflife2/index.html"
   },
@@ -811,7 +925,7 @@ window.MAGES_GAMES = [
     "url": "halloween2016/index.html"
   },
   {
-    "name": "Halloweenknife",
+    "name": "Halloween knife",
     "image": "icons/halloweenknife.webp",
     "url": "halloweenknife/index.html"
   },
@@ -821,12 +935,12 @@ window.MAGES_GAMES = [
     "url": "happyhop/index.html"
   },
   {
-    "name": "Happywheels",
+    "name": "Happy wheels",
     "image": "icons/happywheels.webp",
     "url": "happywheels/index.html"
   },
   {
-    "name": "Headcase",
+    "name": "Head case",
     "image": "icons/headcase.webp",
     "url": "headcase/index.html"
   },
@@ -836,12 +950,12 @@ window.MAGES_GAMES = [
     "url": "heist/index.html"
   },
   {
-    "name": "Helixjump",
+    "name": "Helix jump",
     "image": "icons/helixjump.webp",
     "url": "helixjump/index.html"
   },
   {
-    "name": "Hexgl",
+    "name": "HexGL",
     "image": "icons/hexgl.webp",
     "url": "hexgl/index.html"
   },
@@ -891,102 +1005,82 @@ window.MAGES_GAMES = [
     "url": "hobo7/index.html"
   },
   {
-    "name": "Holeio",
+    "name": "Hole.io",
     "image": "icons/holeio.webp",
     "url": "holeio/index.html"
   },
   {
-    "name": "Hollowknightfs",
-    "image": "icons/hollowknightfs.webp",
-    "url": "hollowknightfs/index.html"
-  },
-  {
-    "name": "Hollowknightssbd",
-    "image": "icons/hollowknightssbd.webp",
-    "url": "hollowknightssbd/index.html"
-  },
-  {
-    "name": "Hungryknight",
-    "image": "icons/hungryknight.webp",
-    "url": "hungryknight/index.html"
-  },
-  {
-    "name": "Idlebreakout",
+    "name": "Idle breakout",
     "image": "icons/idlebreakout.webp",
     "url": "idlebreakout/index.html"
   },
   {
-    "name": "Inf",
+    "name": "Inf-Dev Minecraft",
     "image": "icons/inf.webp",
     "url": "inf/index.html"
   },
   {
-    "name": "Infi",
-    "image": "icons/infi.webp",
+    "name": "Infinite Craft",
+    "image": "icons/infinitecraft.webp",
     "url": "infi/index.html"
   },
   {
-    "name": "Iwbtc",
-    "image": "icons/iwbtc.webp",
-    "url": "iwbtc/index.html"
-  },
-  {
-    "name": "Jetpackjoyride",
+    "name": "Jetpack Joyride",
     "image": "icons/jetpackjoyride.webp",
     "url": "jetpackjoyride/index.html"
   },
   {
-    "name": "Justfalllol",
+    "name": "Justfall.lol",
     "image": "icons/justfalllol.webp",
     "url": "justfalllol/index.html"
   },
   {
-    "name": "Justoneboss",
+    "name": "Just One Boss",
     "image": "icons/justoneboss.webp",
     "url": "justoneboss/index.html"
   },
   {
-    "name": "Kickthatbuddy",
+    "name": "Kick that buddy",
     "image": "icons/kickthatbuddy.webp",
     "url": "kickthatbuddy/index.html"
   },
   {
-    "name": "Kittencannon",
+    "name": "Kitten cannon",
     "image": "icons/kittencannon.webp",
     "url": "kittencannon/index.html"
   },
   {
-    "name": "Knifehit",
+    "name": "Knife hit",
     "image": "icons/knifehit.webp",
     "url": "knifehit/index.html"
   },
   {
-    "name": "Lasttrainhome",
+    "name": "Last train home",
     "image": "icons/lasttrainhome.webp",
     "url": "lasttrainhome/index.html"
   },
   {
-    "name": "Lazyjump 3 D",
+    "name": "Lazyjump 3D",
     "image": "icons/lazyjump3d.webp",
     "url": "lazyjump3d/index.html"
   },
   {
-    "name": "Learntofly",
+    "name": "Learn to fly",
     "image": "icons/learntofly.webp",
     "url": "learntofly/index.html"
   },
   {
-    "name": "Learntofly 2",
+    "name": "Learn  to fly 2",
     "image": "icons/learntofly2.webp",
     "url": "learntofly2/index.html"
   },
   {
-    "name": "Learntofly 3",
+    "name": "Learn  to fly 3",
     "image": "icons/learntofly3.webp",
     "url": "learntofly3/index.html"
   },
   {
-    "name": "Learntoflyidle",
+    "name": "Learn to fly idle",
     "image": "icons/learntoflyidle.webp",
     "url": "learntoflyidle/index.html"
   },
@@ -996,37 +1090,37 @@ window.MAGES_GAMES = [
     "url": "linerider/index.html"
   },
   {
-    "name": "Littlealchemy",
+    "name": "Little alchemy",
     "image": "icons/littlealchemy.webp",
     "url": "littlealchemy/index.html"
   },
   {
-    "name": "Littlealchemy 2",
+    "name": "Little alchemy 2",
     "image": "icons/littlealchemy2.webp",
     "url": "littlealchemy2/index.html"
   },
   {
-    "name": "Lovetester",
+    "name": "Love tester",
     "image": "icons/lovetester.webp",
     "url": "lovetester/index.html"
   },
   {
-    "name": "Lowsadventures",
+    "name": "Lows adventures",
     "image": "icons/lowsadventures.webp",
     "url": "lowsadventures/index.html"
   },
   {
-    "name": "Lowsadventures 2",
+    "name": "Lows adventures 2",
     "image": "icons/lowsadventures2.webp",
     "url": "lowsadventures2/index.html"
   },
   {
-    "name": "Lowsadventures 3",
+    "name": "Lows adventures 3",
     "image": "icons/lowsadventures3.webp",
     "url": "lowsadventures3/index.html"
   },
   {
-    "name": "Makesureitsclosed",
+    "name": "Make sure it's closed",
     "image": "icons/makesureitsclosed.webp",
     "url": "makesureitsclosed/index.html"
   },
@@ -1041,7 +1135,7 @@ window.MAGES_GAMES = [
     "url": "mario63/index.html"
   },
   {
-    "name": "Mariopaint",
+    "name": "Mario Paint",
     "image": "icons/mariopaint.webp",
     "url": "mariopaint/index.html"
   },
@@ -1056,17 +1150,17 @@ window.MAGES_GAMES = [
     "url": "meme2048/index.html"
   },
   {
-    "name": "Meteorrun",
+    "name": "Meteor run",
     "image": "icons/meteorrun.webp",
     "url": "meteorrun/index.html"
   },
   {
-    "name": "Metroidzeromission",
+    "name": "Metroid Zero Mission",
     "image": "icons/metroidzeromission.webp",
     "url": "metroidzeromission/index.html"
   },
   {
-    "name": "Mimco",
+    "name": "Miss Inconspicuous Maid",
     "image": "icons/mimco.webp",
     "url": "mimco/index.html"
   },
@@ -1081,32 +1175,32 @@ window.MAGES_GAMES = [
     "url": "minecraft-classic/index.html"
   },
   {
-    "name": "Monkeymart",
+    "name": "Monkey mart",
     "image": "icons/monkeymart.webp",
     "url": "monkeymart/index.html"
   },
   {
-    "name": "Monstertracks",
+    "name": "Monster tracks",
     "image": "icons/monstertracks.webp",
     "url": "monstertracks/index.html"
   },
   {
-    "name": "Motox 3 M",
+    "name": "Moto X3M",
     "image": "icons/motox3m.webp",
     "url": "motox3m/index.html"
   },
   {
-    "name": "Motox 3 Mpool",
+    "name": "Moto X3M Pool",
     "image": "icons/motox3mpool.webp",
     "url": "motox3mpool/index.html"
   },
   {
-    "name": "Motox 3 Mspooky",
+    "name": "Moto X3M Spooky",
     "image": "icons/motox3mspooky.webp",
     "url": "motox3mspooky/index.html"
   },
   {
-    "name": "Motox 3 Mwinter",
+    "name": "Moto X3M Winter",
     "image": "icons/motox3mwinter.webp",
     "url": "motox3mwinter/index.html"
   },
@@ -1116,7 +1210,7 @@ window.MAGES_GAMES = [
     "url": "mutiny/index.html"
   },
   {
-    "name": "Nitromemustdie",
+    "name": "Nitrome must die!",
     "image": "icons/nitromemustdie.webp",
     "url": "nitromemustdie/index.html"
   },
@@ -1126,27 +1220,27 @@ window.MAGES_GAMES = [
     "url": "novacraft/index.html"
   },
   {
-    "name": "Nutsimulator",
+    "name": "Nut simulator",
     "image": "icons/nutsimulator.webp",
     "url": "nutsimulator/index.html"
   },
   {
-    "name": "Offlineparadise",
+    "name": "Offline paradise",
     "image": "icons/offlineparadise.webp",
     "url": "offlineparadise/index.html"
   },
   {
-    "name": "Onlineomnichord",
+    "name": "Online omnichord",
     "image": "icons/onlineomnichord.webp",
     "url": "onlineomnichord/index.html"
   },
   {
-    "name": "Oregontrail",
+    "name": "Organ trail",
     "image": "icons/oregontrail.webp",
     "url": "oregontrail/index.html"
   },
   {
-    "name": "Ovo",
+    "name": "OvO",
     "image": "icons/ovo.webp",
     "url": "ovo/index.html"
   },
@@ -1166,77 +1260,77 @@ window.MAGES_GAMES = [
     "url": "pandemic2/index.html"
   },
   {
-    "name": "Papalouie",
+    "name": "Papa louie",
     "image": "icons/papalouie.webp",
     "url": "papalouie/index.html"
   },
   {
-    "name": "Papalouie 2",
+    "name": "Papa louie 2",
     "image": "icons/papalouie2.webp",
     "url": "papalouie2/index.html"
   },
   {
-    "name": "Papalouie 3",
+    "name": "Papa  louie 3",
     "image": "icons/papalouie3.webp",
     "url": "papalouie3/index.html"
   },
   {
-    "name": "Papasbakeria",
+    "name": "Papas bakeria",
     "image": "icons/papasbakeria.webp",
     "url": "papasbakeria/index.html"
   },
   {
-    "name": "Papasburgeria",
+    "name": "Papas burgeria",
     "image": "icons/papasburgeria.webp",
     "url": "papasburgeria/index.html"
   },
   {
-    "name": "Papascheeseria",
+    "name": "Papas cheeseria",
     "image": "icons/papascheeseria.webp",
     "url": "papascheeseria/index.html"
   },
   {
-    "name": "Papasdonuteria",
+    "name": "Papas donuteria",
     "image": "icons/papasdonuteria.webp",
     "url": "papasdonuteria/index.html"
   },
   {
-    "name": "Papasfreezeria",
+    "name": "Papas freezeria",
     "image": "icons/papasfreezeria.webp",
     "url": "papasfreezeria/index.html"
   },
   {
-    "name": "Papaspancakeria",
+    "name": "Papas pancakeria",
     "image": "icons/papaspancakeria.webp",
     "url": "papaspancakeria/index.html"
   },
   {
-    "name": "Papaspastaria",
+    "name": "Papas pastaria",
     "image": "icons/papaspastaria.webp",
     "url": "papaspastaria/index.html"
   },
   {
-    "name": "Papaspizzeria",
+    "name": "Papas pizzeria",
     "image": "icons/papaspizzeria.webp",
     "url": "papaspizzeria/index.html"
   },
   {
-    "name": "Papassushiria",
+    "name": "Papas sushiria",
     "image": "icons/papassushiria.webp",
     "url": "papassushiria/index.html"
   },
   {
-    "name": "Papastacomia",
+    "name": "Papas tacomia",
     "image": "icons/papastacomia.webp",
     "url": "papastacomia/index.html"
   },
   {
-    "name": "Papaswingeria",
+    "name": "Papas wingeria",
     "image": "icons/papaswingeria.webp",
     "url": "papaswingeria/index.html"
   },
   {
-    "name": "Paperio",
+    "name": "Paper.io",
     "image": "icons/paperio.webp",
     "url": "paperio/index.html"
   },
@@ -1256,17 +1350,17 @@ window.MAGES_GAMES = [
     "url": "pinball/index.html"
   },
   {
-    "name": "Plantsvsbrainrots",
+    "name": "Plants vs Brainrots",
     "image": "icons/plantsvsbrainrots.webp",
     "url": "plantsvsbrainrots/index.html"
   },
   {
-    "name": "Plantsvszombies",
+    "name": "Plants vs Zombies",
     "image": "icons/plantsvszombies.webp",
     "url": "plantsvszombies/index.html"
   },
   {
-    "name": "Pleasedontfeedme",
+    "name": "Please dont feed me",
     "image": "icons/pleasedontfeedme.webp",
     "url": "pleasedontfeedme/index.html"
   },
@@ -1296,17 +1390,17 @@ window.MAGES_GAMES = [
     "url": "poom/index.html"
   },
   {
-    "name": "Presidentsimulator",
+    "name": "President simulator",
     "image": "icons/presidentsimulator.webp",
     "url": "presidentsimulator/index.html"
   },
   {
-    "name": "Putinonritz",
+    "name": "Putin on ritz",
     "image": "icons/putinonritz.webp",
     "url": "putinonritz/index.html"
   },
   {
-    "name": "Pyongyangracer",
+    "name": "Pyongyang racer",
     "image": "icons/pyongyangracer.webp",
     "url": "pyongyangracer/index.html"
   },
@@ -1326,7 +1420,7 @@ window.MAGES_GAMES = [
     "url": "raftwars2/index.html"
   },
   {
-    "name": "Rainbowfriendsreturn",
+    "name": "Rainbow friends return",
     "image": "icons/rainbowfriendsreturn.webp",
     "url": "rainbowfriendsreturn/index.html"
   },
@@ -1351,12 +1445,12 @@ window.MAGES_GAMES = [
     "url": "redball4/index.html"
   },
   {
-    "name": "Redball 4 V 2",
+    "name": "Redball 4 Volume 2",
     "image": "icons/redball4v2.webp",
     "url": "redball4v2/index.html"
   },
   {
-    "name": "Redball 4 V 3",
+    "name": "Redball 4 Volume 3",
     "image": "icons/redball4v3.webp",
     "url": "redball4v3/index.html"
   },
@@ -1366,52 +1460,52 @@ window.MAGES_GAMES = [
     "url": "retrobowl/index.html"
   },
   {
-    "name": "Riddleschool",
+    "name": "Riddle school",
     "image": "icons/riddleschool.webp",
     "url": "riddleschool/index.html"
   },
   {
-    "name": "Riddleschool 2",
+    "name": "Riddle school 2",
     "image": "icons/riddleschool2.webp",
     "url": "riddleschool2/index.html"
   },
   {
-    "name": "Riddleschool 3",
+    "name": "Riddle school 3",
     "image": "icons/riddleschool3.webp",
     "url": "riddleschool3/index.html"
   },
   {
-    "name": "Riddleschool 4",
+    "name": "Riddle   school 4",
     "image": "icons/riddleschool4.webp",
     "url": "riddleschool4/index.html"
   },
   {
-    "name": "Riddleschool 5",
+    "name": "Riddle school 5",
     "image": "icons/riddleschool5.webp",
     "url": "riddleschool5/index.html"
   },
   {
-    "name": "Riddleschooltransfer",
+    "name": "Riddle school transfer",
     "image": "icons/riddleschooltransfer.webp",
     "url": "riddleschooltransfer/index.html"
   },
   {
-    "name": "Riddleschooltransfer 2",
+    "name": "Riddle school transfer 2",
     "image": "icons/riddleschooltransfer2.webp",
     "url": "riddleschooltransfer2/index.html"
   },
   {
-    "name": "Risehigher",
+    "name": "Rise higher",
     "image": "icons/risehigher.webp",
     "url": "risehigher/index.html"
   },
   {
-    "name": "Rocketleague 2 D",
+    "name": "Rocket league 2D",
     "image": "icons/rocketleague2d.webp",
     "url": "rocketleague2d/index.html"
   },
   {
-    "name": "Rooftopsnipers",
+    "name": "Rooftop snipers",
     "image": "icons/rooftopsnipers.webp",
     "url": "rooftopsnipers/index.html"
   },
@@ -1446,22 +1540,17 @@ window.MAGES_GAMES = [
     "url": "sandtrix/index.html"
   },
   {
-    "name": "Sb 2 Toswf",
-    "image": "icons/sb2toswf.webp",
-    "url": "sb2toswf/index.html"
-  },
-  {
     "name": "Serenitrove",
     "image": "icons/serenitrove.webp",
     "url": "serenitrove/index.html"
   },
   {
-    "name": "Shapeshipper",
+    "name": "Shape shipper",
     "image": "icons/shapeshipper.webp",
     "url": "shapeshipper/index.html"
   },
   {
-    "name": "Sharkgame",
+    "name": "Shark game",
     "image": "icons/sharkgame.webp",
     "url": "sharkgame/index.html"
   },
@@ -1481,12 +1570,12 @@ window.MAGES_GAMES = [
     "url": "simon/index.html"
   },
   {
-    "name": "Skibiditoiletattack",
+    "name": "Skibidi toilet attack",
     "image": "icons/skibiditoiletattack.webp",
     "url": "skibiditoiletattack/index.html"
   },
   {
-    "name": "Skywirevip",
+    "name": "Skywire vip",
     "image": "icons/skywirevip.webp",
     "url": "skywirevip/index.html"
   },
@@ -1511,24 +1600,19 @@ window.MAGES_GAMES = [
     "url": "snotout/index.html"
   },
   {
-    "name": "Snowbattleio",
+    "name": "Snowbattle io",
     "image": "icons/snowbattleio.webp",
     "url": "snowbattleio/index.html"
   },
   {
-    "name": "Snowrider 3 D",
+    "name": "Snowrider 3D",
     "image": "icons/snowrider3d.webp",
     "url": "snowrider3d/index.html"
   },
   {
-    "name": "Snowrush 3 D",
+    "name": "Snowrush 3D",
     "image": "icons/snowrush3d.webp",
     "url": "snowrush3d/index.html"
-  },
-  {
-    "name": "Soccerrandom",
-    "image": "icons/soccerrandom.webp",
-    "url": "soccerrandom/index.html"
   },
   {
     "name": "Sonic 3",
@@ -1536,7 +1620,7 @@ window.MAGES_GAMES = [
     "url": "sonic3/index.html"
   },
   {
-    "name": "Sonicandknuckles",
+    "name": "Sonic and Knuckles",
     "image": "icons/sonicandknuckles.webp",
     "url": "sonicandknuckles/index.html"
   },
@@ -1551,12 +1635,12 @@ window.MAGES_GAMES = [
     "url": "spacebarclicker/index.html"
   },
   {
-    "name": "Spankthemonkey",
+    "name": "Spank the monkey",
     "image": "icons/spankthemonkey.webp",
     "url": "spankthemonkey/index.html"
   },
   {
-    "name": "Speedeachclick",
+    "name": "Speed each click",
     "image": "icons/speedeachclick.webp",
     "url": "speedeachclick/index.html"
   },
@@ -1566,12 +1650,12 @@ window.MAGES_GAMES = [
     "url": "speedle/index.html"
   },
   {
-    "name": "Splashanddash",
+    "name": "Splash and dash",
     "image": "icons/splashanddash.webp",
     "url": "splashanddash/index.html"
   },
   {
-    "name": "Spongebobsnowpants",
+    "name": "Spongebob snowpants",
     "image": "icons/spongebobsnowpants.webp",
     "url": "spongebobsnowpants/index.html"
   },
@@ -1586,12 +1670,12 @@ window.MAGES_GAMES = [
     "url": "squidgame2minigames/index.html"
   },
   {
-    "name": "Squidracesim",
+    "name": "Squid race sim",
     "image": "icons/squidracesim.webp",
     "url": "squidracesim/index.html"
   },
   {
-    "name": "Stackbounce",
+    "name": "Stack bounce",
     "image": "icons/stackbounce.webp",
     "url": "stackbounce/index.html"
   },
@@ -1601,12 +1685,12 @@ window.MAGES_GAMES = [
     "url": "stacker/index.html"
   },
   {
-    "name": "Staggeringbeauty",
+    "name": "Staggering beauty",
     "image": "icons/staggeringbeauty.webp",
     "url": "staggeringbeauty/index.html"
   },
   {
-    "name": "Starclicker",
+    "name": "Star clicker",
     "image": "icons/starclicker.webp",
     "url": "starclicker/index.html"
   },
@@ -1616,37 +1700,37 @@ window.MAGES_GAMES = [
     "url": "starfox64/index.html"
   },
   {
-    "name": "Stateio",
+    "name": "State.io",
     "image": "icons/stateio.webp",
     "url": "stateio/index.html"
   },
   {
-    "name": "Stealingthediamond",
+    "name": "Stealing the diamond",
     "image": "icons/stealingthediamond.webp",
     "url": "stealingthediamond/index.html"
   },
   {
-    "name": "Stickmanboost",
+    "name": "Stickman boost",
     "image": "icons/stickmanboost.webp",
     "url": "stickmanboost/index.html"
   },
   {
-    "name": "Stickmanclimb",
+    "name": "Stickman climb",
     "image": "icons/stickmanclimb.webp",
     "url": "stickmanclimb/index.html"
   },
   {
-    "name": "Stickmangolf",
+    "name": "Stickman golf",
     "image": "icons/stickmangolf.webp",
     "url": "stickmangolf/index.html"
   },
   {
-    "name": "Stickmanhook",
+    "name": "Stickman hook",
     "image": "icons/stickmanhook.webp",
     "url": "stickmanhook/index.html"
   },
   {
-    "name": "Subwaysurfersny",
+    "name": "Subway surfers NY",
     "image": "icons/subwaysurfersny.webp",
     "url": "subwaysurfersny/index.html"
   },
@@ -1661,37 +1745,42 @@ window.MAGES_GAMES = [
     "url": "suika/index.html"
   },
   {
-    "name": "Suikademake",
+    "name": "Suika demake",
     "image": "icons/suikademake.webp",
     "url": "suikademake/index.html"
   },
   {
-    "name": "Supermario 64 Ds",
+    "name": "Super Mario 64 DS",
     "image": "icons/supermario64ds.webp",
     "url": "supermario64ds/index.html"
   },
   {
-    "name": "Supermeatboy",
+    "name": "Tomodachi Collection",
+    "image": "icons/tomodachicollection.webp",
+    "url": "tomodachicollection/index.html"
+  },
+  {
+    "name": "Super meat boy",
     "image": "icons/supermeatboy.webp",
     "url": "supermeatboy/index.html"
   },
   {
-    "name": "Supersmashbros",
+    "name": "Super smash Bros",
     "image": "icons/supersmashbros.webp",
     "url": "supersmashbros/index.html"
   },
   {
-    "name": "Supersmashflash",
+    "name": "Super smash flash",
     "image": "icons/supersmashflash.webp",
     "url": "supersmashflash/index.html"
   },
   {
-    "name": "Survivalrace",
+    "name": "Survival race",
     "image": "icons/survivalrace.webp",
     "url": "survivalrace/index.html"
   },
   {
-    "name": "Survivio",
+    "name": "Surviv.io",
     "image": "icons/survivio.webp",
     "url": "survivio/index.html"
   },
@@ -1701,7 +1790,7 @@ window.MAGES_GAMES = [
     "url": "swerve/index.html"
   },
   {
-    "name": "Swingmonkey",
+    "name": "Swing monkey",
     "image": "icons/swingmonkey.webp",
     "url": "swingmonkey/index.html"
   },
@@ -1711,12 +1800,12 @@ window.MAGES_GAMES = [
     "url": "tabs/index.html"
   },
   {
-    "name": "Talkingtom 2",
+    "name": "Talking tom 2",
     "image": "icons/talkingtom2.webp",
     "url": "talkingtom2/index.html"
   },
   {
-    "name": "Templeofboom",
+    "name": "Temple of boom",
     "image": "icons/templeofboom.webp",
     "url": "templeofboom/index.html"
   },
@@ -1726,82 +1815,82 @@ window.MAGES_GAMES = [
     "url": "terra/index.html"
   },
   {
-    "name": "Territorialio",
+    "name": "Territorial.io",
     "image": "icons/territorialio.webp",
     "url": "territorialio/index.html"
   },
   {
-    "name": "Thebattle",
+    "name": "The battle",
     "image": "icons/thebattle.webp",
     "url": "thebattle/index.html"
   },
   {
-    "name": "Thebindingofisaac",
+    "name": "The binding of isaac",
     "image": "icons/thebindingofisaac.webp",
     "url": "thebindingofisaac/index.html"
   },
   {
-    "name": "Theenchantedcave",
+    "name": "The enchanted cave",
     "image": "icons/theenchantedcave.webp",
     "url": "theenchantedcave/index.html"
   },
   {
-    "name": "Theenchantedcave 2",
+    "name": "The enchanted cave 2",
     "image": "icons/theenchantedcave2.webp",
     "url": "theenchantedcave2/index.html"
   },
   {
-    "name": "Thefinalearth 2",
+    "name": "The final earth 2",
     "image": "icons/thefinalearth2.webp",
     "url": "thefinalearth2/index.html"
   },
   {
-    "name": "Theheist",
+    "name": "The heist",
     "image": "icons/theheist.webp",
     "url": "theheist/index.html"
   },
   {
-    "name": "Thehotel",
+    "name": "The hotel",
     "image": "icons/thehotel.webp",
     "url": "thehotel/index.html"
   },
   {
-    "name": "Theimpossiblegame",
+    "name": "The impossible game",
     "image": "icons/theimpossiblegame.webp",
     "url": "theimpossiblegame/index.html"
   },
   {
-    "name": "Theimpossiblequiz",
+    "name": "The impossible quiz",
     "image": "icons/theimpossiblequiz.webp",
     "url": "theimpossiblequiz/index.html"
   },
   {
-    "name": "Themehotel",
+    "name": "Theme hotel",
     "image": "icons/themehotel.webp",
     "url": "themehotel/index.html"
   },
   {
-    "name": "Thereisnogame",
+    "name": "There is no game",
     "image": "icons/thereisnogame.webp",
     "url": "thereisnogame/index.html"
   },
   {
-    "name": "Thisistheonlylevel",
+    "name": "This is the only level",
     "image": "icons/thisistheonlylevel.webp",
     "url": "thisistheonlylevel/index.html"
   },
   {
-    "name": "Thisistheonlylevel 2",
+    "name": "This is the only level 2",
     "image": "icons/thisistheonlylevel2.webp",
     "url": "thisistheonlylevel2/index.html"
   },
   {
-    "name": "Throwrocks",
+    "name": "Throw rocks",
     "image": "icons/throwrocks.webp",
     "url": "throwrocks/index.html"
   },
   {
-    "name": "Thumbfighter",
+    "name": "Thumb fighter",
     "image": "icons/thumbfighter.webp",
     "url": "thumbfighter/index.html"
   },
@@ -1816,17 +1905,17 @@ window.MAGES_GAMES = [
     "url": "timeshooter3/index.html"
   },
   {
-    "name": "Tinyfishing",
+    "name": "Tiny fishing",
     "image": "icons/tinyfishing.webp",
     "url": "tinyfishing/index.html"
   },
   {
-    "name": "Tombofthemask",
+    "name": "Tomb of the mask",
     "image": "icons/tombofthemask.webp",
     "url": "tombofthemask/index.html"
   },
   {
-    "name": "Tosstheturtle",
+    "name": "Toss the turtle",
     "image": "icons/tosstheturtle.webp",
     "url": "tosstheturtle/index.html"
   },
@@ -1851,27 +1940,22 @@ window.MAGES_GAMES = [
     "url": "tubejumpers/index.html"
   },
   {
-    "name": "Tunnelrush",
+    "name": "Tunnel rush",
     "image": "icons/tunnelrush.webp",
     "url": "tunnelrush/index.html"
   },
   {
-    "name": "Ultimatesonicflash",
+    "name": "Ultimate sonic flash",
     "image": "icons/ultimatesonicflash.webp",
     "url": "ultimatesonicflash/index.html"
   },
   {
-    "name": "Undertale 10 Thanniversary",
-    "image": "icons/undertale10thanniversary.webp",
-    "url": "undertale10thanniversary/index.html"
-  },
-  {
-    "name": "Unfairmario",
+    "name": "Unfair Mario",
     "image": "icons/unfairmario.webp",
     "url": "unfairmario/index.html"
   },
   {
-    "name": "Universalpaperclips",
+    "name": "Universal paperclips",
     "image": "icons/universalpaperclips.webp",
     "url": "universalpaperclips/index.html"
   },
@@ -1901,37 +1985,32 @@ window.MAGES_GAMES = [
     "url": "vex5/index.html"
   },
   {
-    "name": "Volleyrandom",
-    "image": "icons/volleyrandom.webp",
-    "url": "volleyrandom/index.html"
-  },
-  {
-    "name": "Wallsmash",
+    "name": "Wall smash",
     "image": "icons/wallsmash.webp",
     "url": "wallsmash/index.html"
   },
   {
-    "name": "Weavesilk",
+    "name": "Weave silk",
     "image": "icons/weavesilk.webp",
     "url": "weavesilk/index.html"
   },
   {
-    "name": "Webecomewhatwebehold",
+    "name": "We become what we behold",
     "image": "icons/webecomewhatwebehold.webp",
     "url": "webecomewhatwebehold/index.html"
   },
   {
-    "name": "Webglfluidsim",
+    "name": "Webgl fluid sim",
     "image": "icons/webglfluidsim.webp",
     "url": "webglfluidsim/index.html"
   },
   {
-    "name": "Wolf 2 D",
+    "name": "Wolf 2D",
     "image": "icons/wolf2d.webp",
     "url": "wolf2d/index.html"
   },
   {
-    "name": "Wolf 3 D",
+    "name": "Wolf 3D",
     "image": "icons/wolf3d.webp",
     "url": "wolf3d/index.html"
   },
@@ -1946,17 +2025,17 @@ window.MAGES_GAMES = [
     "url": "wordle/index.html"
   },
   {
-    "name": "Wordlebot",
+    "name": "Wordle bot",
     "image": "icons/wordlebot.webp",
     "url": "wordlebot/index.html"
   },
   {
-    "name": "Worldhardestgame 2",
+    "name": "Worlds hardest game 2",
     "image": "icons/worldhardestgame2.webp",
     "url": "worldhardestgame2/index.html"
   },
   {
-    "name": "Worldshardestgame",
+    "name": "Worlds ardestgame",
     "image": "icons/worldshardestgame.webp",
     "url": "worldshardestgame/index.html"
   },
@@ -1966,22 +2045,27 @@ window.MAGES_GAMES = [
     "url": "wubz/index.html"
   },
   {
-    "name": "Xtrialracing",
+    "name": "Wigglypaint",
+    "image": "icons/wigglypaint.webp",
+    "url": "wigglypaint/index.html"
+  },
+  {
+    "name": "X Trial Racing",
     "image": "icons/xtrialracing.webp",
     "url": "xtrialracing/index.html"
   },
   {
-    "name": "Xx 142 B 2 . Exe",
+    "name": "Xx142B2.Exe",
     "image": "icons/xx142b2.exe.webp",
     "url": "xx142b2.exe/index.html"
   },
   {
-    "name": "Yohohoio",
+    "name": "Yohoho.io",
     "image": "icons/yohohoio.webp",
     "url": "yohohoio/index.html"
   },
   {
-    "name": "Youarebezos",
+    "name": "You are bezos",
     "image": "icons/youarebezos.webp",
     "url": "youarebezos/index.html"
   },
