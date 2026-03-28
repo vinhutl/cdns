@@ -484,7 +484,7 @@
 
 
       this.titlebar.addEventListener('pointerdown', (e) => {
-        if (e.target.closest('.mac-btn')) return;
+        if (e.target.closest('.mac-btn, .game-visor-action-btn')) return;
         if (this.container.classList.contains('minimized')) return;
         this.isDragCandidate = true;
         this.dragStartX = e.clientX;
@@ -623,6 +623,11 @@
       this.revokeBlob();
       const absoluteUrl = new URL(rawUrl, window.location.href).href;
       if (!this.isLikelyHtmlUrl(absoluteUrl)) {
+        this.iframe.src = absoluteUrl;
+        return;
+      }
+
+      if (window.location.protocol === 'file:' || absoluteUrl.startsWith('file:')) {
         this.iframe.src = absoluteUrl;
         return;
       }
