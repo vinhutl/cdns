@@ -89,8 +89,14 @@
         return path;
       }
       try {
-        // Resolve relative paths against the host page URL, not the <base> tag.
-        return new URL(path, window.location.href).href;
+        const shouldIgnoreBase = location.protocol === 'file:';
+        const baseElHref = document.querySelector('base')?.href;
+
+        // On local file/runner mode, base is often set to a CDN and will break local relative paths.
+        const preferLocalBase = shouldIgnoreBase || (baseElHref && !baseElHref.startsWith(location.origin));
+
+        const baseForResolve = preferLocalBase ? window.location.href : document.baseURI;
+        return new URL(path, baseForResolve).href;
       } catch (e) {
         return path;
       }
