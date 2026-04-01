@@ -434,6 +434,8 @@
     closeBtn: null,
     minimizeBtn: null,
     fullscreenBtn: null,
+    refreshBtn: null,
+    openBlankBtn: null,
     loader: null,
     progressBar: null,
     progressTimer: null,
@@ -449,7 +451,6 @@
     dragOffsetY: 0,
     tabs: [],
     activeTabId: null,
-    currentBlobUrl: null,
 
     init() {
       this.overlay = document.getElementById('gameVisorOverlay');
@@ -474,8 +475,8 @@
       this.closeBtn.addEventListener('click', () => this.close());
       this.minimizeBtn.addEventListener('click', () => this.minimize(true));
       this.fullscreenBtn.addEventListener('click', () => this.toggleFullscreen());
-      this.refreshBtn?.addEventListener('click', (e) => { e.stopPropagation(); this.refresh(); });
-      this.openBlankBtn?.addEventListener('click', (e) => { e.stopPropagation(); this.openInBlank(); });
+      this.refreshBtn?.addEventListener('click', () => this.refresh());
+      this.openBlankBtn?.addEventListener('click', () => this.openBlank());
       this.dockToggle.addEventListener('click', () => this.toggleDock());
 
       this.iframe.addEventListener('load', () => {
@@ -484,7 +485,8 @@
 
 
       this.titlebar.addEventListener('pointerdown', (e) => {
-        if (e.target.closest('.mac-btn, .game-visor-action-btn')) return;
+        if (e.target.closest('.mac-btn')) return;
+        if (e.target.closest('.game-visor-action-btn')) return;
         if (this.container.classList.contains('minimized')) return;
         this.isDragCandidate = true;
         this.dragStartX = e.clientX;
@@ -564,106 +566,10 @@
       this.container.style.transform = 'translateX(-50%) translateY(0) scale(1)';
       this.titleEl.textContent = tab.name;
       this.startLoading();
-      this.loadTabUrl(tab.url);
+      this.iframe.src = tab.url;
       tab.loaded = true;
       this.saveTabsToStorage();
       this.renderDock();
-    },
-
-    isLikelyHtmlUrl(url) {
-      try {
-        const parsed = new URL(url, window.location.href);
-        const path = parsed.pathname.toLowerCase();
-        if (path.endsWith('/') || path.endsWith('.html') || path.endsWith('.htm')) return true;
-        // if there's no explicit extension, it may still be directory-based page
-        const lastSegment = path.split('/').pop() || '';
-        return lastSegment.length > 0 && !lastSegment.includes('.') && !path.endsWith('/');
-      } catch (e) {
-        return false;
-      }
-    },
-
-    buildHtmlBlobHtml(rawHtml, baseUrl) {
-      const baseTag = `<base href="${this.escapeHtml(baseUrl)}" />`;
-      if (/<head[^>]*>/i.test(rawHtml)) {
-        return rawHtml.replace(/<head([^>]*)>/i, (all, attr) => `<head${attr}>${baseTag}`);
-      }
-      return `${baseTag}${rawHtml}`;
-    },
-
-    escapeHtml(str) {
-      return String(str).replace(/[&<>"]+/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c] || c));
-    },
-
-    getBaseUrl(url) {
-      try {
-        const parsed = new URL(url, window.location.href);
-        if (parsed.pathname.endsWith('/')) return parsed.href;
-        const path = parsed.pathname;
-        const idx = path.lastIndexOf('/');
-        if (idx < 0) return parsed.origin + '/';
-        parsed.pathname = path.slice(0, idx + 1);
-        parsed.search = '';
-        parsed.hash = '';
-        return parsed.href;
-      } catch (e) {
-        return window.location.href;
-      }
-    },
-
-    revokeBlob() {
-      if (this.currentBlobUrl) {
-        URL.revokeObjectURL(this.currentBlobUrl);
-        this.currentBlobUrl = null;
-      }
-    },
-
-    async loadTabUrl(rawUrl) {
-      if (!this.iframe) return;
-      this.revokeBlob();
-      const absoluteUrl = new URL(rawUrl, window.location.href).href;
-      if (!this.isLikelyHtmlUrl(absoluteUrl)) {
-        this.iframe.src = absoluteUrl;
-        return;
-      }
-
-      if (window.location.protocol === 'file:' || absoluteUrl.startsWith('file:')) {
-        this.iframe.src = absoluteUrl;
-        return;
-      }
-
-      try {
-        const response = await fetch(absoluteUrl, { cache: 'reload', mode: 'cors' });
-        if (!response.ok) throw new Error(`Fetch failed with ${response.status}`);
-        const text = await response.text();
-        const blobData = this.buildHtmlBlobHtml(text, this.getBaseUrl(absoluteUrl));
-        const blob = new Blob([blobData], { type: 'text/html' });
-        const blobUrl = URL.createObjectURL(blob);
-        this.currentBlobUrl = blobUrl;
-        this.iframe.src = blobUrl;
-      } catch (e) {
-        console.warn('gameVisor: HTML proxy fallback failed, using direct iframe.src', e);
-        this.iframe.src = absoluteUrl;
-      }
-    },
-
-    refresh() {
-      const tab = this.tabs.find((t) => t.id === this.activeTabId);
-      if (!tab) return;
-      this.startLoading();
-      this.loadTabUrl(tab.url);
-    },
-
-    openInBlank() {
-      const tab = this.tabs.find((t) => t.id === this.activeTabId);
-      if (!tab) return;
-      const opened = window.open('about:blank', '_blank');
-      if (!opened) return;
-
-      const srcUrl = this.iframe?.src || new URL(tab.url, window.location.href).href;
-      opened.document.open();
-      opened.document.write(`<!DOCTYPE html><html><head><meta charset="UTF-8"><title>${this.escapeHtml(tab.name || 'Game')}</title><style>html,body{margin:0;height:100%;overflow:hidden;background:#000;}iframe{border:0;width:100%;height:100%;}</style></head><body><iframe src="${this.escapeHtml(srcUrl)}" allowfullscreen allow="autoplay; picture-in-picture; fullscreen; clipboard-write"></iframe></body></html>`);
-      opened.document.close();
     },
 
     close() {
@@ -682,7 +588,6 @@
       this.container.classList.remove('open', 'minimized');
       this.container.classList.remove('fullscreened');
       this.container.style.transform = 'translateX(-50%) translateY(-12px) scale(0.96)';
-      this.revokeBlob();
       this.iframe.src = 'about:blank';
       this.titleEl.textContent = 'Game';
       this.stopLoading();
@@ -721,12 +626,10 @@
       this.titleEl.textContent = tab.name;
       if (!tab.loaded) {
         this.startLoading();
-        this.loadTabUrl(tab.url);
+        this.iframe.src = tab.url;
         tab.loaded = true;
       } else {
-        if (!this.iframe.src || this.iframe.src === 'about:blank') {
-          this.loadTabUrl(tab.url);
-        }
+        this.iframe.src = this.iframe.src || tab.url;
       }
       this.saveTabsToStorage();
       this.hideDock();
@@ -776,6 +679,70 @@
         return;
       }
       this.container.requestFullscreen?.().catch(() => {});
+    },
+
+    refresh() {
+      if (!this.iframe) return;
+      
+      const currentSrc = this.iframe.src;
+      if (!currentSrc) return;
+      
+      // Start loading indicator
+      this.startLoading();
+      
+      try {
+        // Try to reload from within the iframe first (same-origin)
+        if (this.iframe.contentWindow && this.iframe.contentWindow.location) {
+          this.iframe.contentWindow.location.reload();
+          return;
+        }
+      } catch (e) {
+        // Cross-origin: fall back to src reload
+      }
+      
+      // Fallback: re-set the src to force reload the iframe
+      this.iframe.src = '';
+      setTimeout(() => {
+        this.iframe.src = currentSrc;
+      }, 50);
+    },
+
+    openBlank() {
+      if (!this.iframe) return;
+      
+      let url = this.iframe.src;
+      
+      // Fall back to active tab URL if iframe src is empty
+      if (!url && this.activeTabId) {
+        const activeTab = this.tabs.find((t) => t.id === this.activeTabId);
+        if (activeTab) url = activeTab.url;
+      }
+      
+      if (url) {
+        try {
+          // Open a new window and write a redirect page
+          const newWin = window.open();
+          if (newWin) {
+            newWin.document.write(`
+              <!DOCTYPE html>
+              <html>
+              <head>
+                <title>Redirecting...</title>
+                <script>
+                  window.location.replace('${url}');
+                <\/script>
+              </head>
+              <body>
+                <p>Redirecting to game...</p>
+              </body>
+              </html>
+            `);
+            newWin.document.close();
+          }
+        } catch (e) {
+          console.error('Failed to open blank window:', e);
+        }
+      }
     },
 
     toggleDock() {

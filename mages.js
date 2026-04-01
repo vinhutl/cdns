@@ -1015,9 +1015,49 @@ window.MAGES_GAMES = [
     "url": "idlebreakout/index.html"
   },
   {
-    "name": "Inf-Dev Minecraft",
-    "image": "icons/inf.webp",
-    "url": "inf/index.html"
+    "name": "Minecraft In-Dev",
+    "image": "icons/minecraftindev.webp",
+    "url": "minecraftindev/index.html"
+  },
+  {
+    "name": "Minecraft Classic",
+    "image": "icons/minecraftclassic.webp",
+    "url": "minecraftclassic/index.html"
+  },
+  {
+    "name": "Minecraft 1.5.2",
+    "image": "icons/eaglercraft152.webp",
+    "url": "eaglercraft152/index.html"
+  },
+  {
+    "name": "Minecraft 0.30 Classic",
+    "image": "icons/minecraft030.webp",
+    "url": "minecraft030/index.html"
+  },
+  {
+    "name": "Minecraft 1.8.8",
+    "image": "icons/eaglercraftx18.webp",
+    "url": "eaglercraftx18/index.html"
+  },
+  {
+    "name": "Minecraft 1.8.8 WASM",
+    "image": "icons/eaglercraft188wasm.webp",
+    "url": "eaglercraft188wasm/index.html"
+  },
+  {
+    "name": "Minecraft 1.12.2",
+    "image": "icons/eaglercraft1122.webp",
+    "url": "eaglercraft1122/index.html"
+  },
+  {
+    "name": "Minecraft 1.12.2 WASM",
+    "image": "icons/eaglercraft1122wasm.webp",
+    "url": "eaglercraft1122wasm/index.html"
+  },
+  {
+    "name": "Tuff Client 1.0.0",
+    "image": "icons/tuffclient.webp",
+    "url": "tuffclient/index.html"
   },
   {
     "name": "Infinite Craft",
@@ -1168,11 +1208,6 @@ window.MAGES_GAMES = [
     "name": "Mindustry",
     "image": "icons/mindustry.webp",
     "url": "mindustry/index.html"
-  },
-  {
-    "name": "Minecraft Classic",
-    "image": "icons/minecraft-classic.webp",
-    "url": "minecraft-classic/index.html"
   },
   {
     "name": "Monkey mart",
