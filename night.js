@@ -82,6 +82,19 @@
       const slug = this.slugFromUrl(item);
       return slug ? `icons/${slug}.webp` : '';
     },
+    resolveUrl(path) {
+      if (!path) return '';
+      // Keep absolute URLs (http(s), protocol-relative, data:, about:, etc.) untouched.
+      if (/^(?:[a-zA-Z][a-zA-Z\d+\-.]*:|\/\/)/.test(path)) {
+        return path;
+      }
+      try {
+        // Resolve relative paths against the host page URL, not the <base> tag.
+        return new URL(path, window.location.href).href;
+      } catch (e) {
+        return path;
+      }
+    },
   };
 
   const scroll = {
@@ -139,7 +152,8 @@
       return items
         .map((g) => {
           const name = util.escapeHtml(util.formatDisplayName(g));
-          const href = encodeURI(`${basePath}${g.url}`);
+          const hrefRaw = util.resolveUrl(`${basePath}${g.url}`);
+          const href = encodeURI(hrefRaw);
           const icon = util.iconPathFor(g);
           const iconHtml = icon
             ? `<img class="browse-card-icon" src="${encodeURI(icon)}" alt="${name}" loading="lazy" decoding="async" onerror="this.style.display='none'; this.parentElement.classList.add('icon-missing');">`
@@ -439,6 +453,7 @@
     loader: null,
     progressBar: null,
     progressTimer: null,
+    loadTimeout: null,
     progressValue: 0,
     dock: null,
     dockToggle: null,
@@ -483,6 +498,11 @@
         this.completeLoading();
       });
 
+      this.iframe.addEventListener('error', () => {
+        console.error('gameVisor: iframe reported an error while loading.');
+        this.stopLoading();
+        this.titleEl.textContent = 'Game failed to load';
+      });
 
       this.titlebar.addEventListener('pointerdown', (e) => {
         if (e.target.closest('.mac-btn')) return;
@@ -557,7 +577,8 @@
 
     open(url, name = 'Game') {
       if (!this.container || !this.iframe) return;
-      const tab = this.addTab(url, name);
+      const resolvedUrl = util.resolveUrl(url);
+      const tab = this.addTab(resolvedUrl, name);
       this.container.classList.remove('minimized');
       this.container.classList.add('open');
       this.overlay.classList.add('visible');
@@ -566,7 +587,7 @@
       this.container.style.transform = 'translateX(-50%) translateY(0) scale(1)';
       this.titleEl.textContent = tab.name;
       this.startLoading();
-      this.iframe.src = tab.url;
+      this.iframe.src = resolvedUrl;
       tab.loaded = true;
       this.saveTabsToStorage();
       this.renderDock();
@@ -643,6 +664,7 @@
       this.progressValue = 0;
       this.progressBar.style.width = '0%';
       clearInterval(this.progressTimer);
+      clearTimeout(this.loadTimeout);
       this.progressTimer = setInterval(() => {
         if (this.progressValue < 90) {
           this.progressValue += Math.max(1, Math.random() * 7);
@@ -650,11 +672,18 @@
           this.progressBar.style.width = `${Math.floor(this.progressValue)}%`;
         }
       }, 150);
+
+      this.loadTimeout = setTimeout(() => {
+        console.warn('gameVisor: iframe load timeout reached, showing fallback.');
+        this.completeLoading();
+        this.titleEl.textContent = 'Game failed to load';
+      }, 20000);
     },
 
     completeLoading() {
       if (!this.loader || !this.progressBar) return;
       clearInterval(this.progressTimer);
+      clearTimeout(this.loadTimeout);
       this.progressValue = 100;
       this.progressBar.style.width = '100%';
       setTimeout(() => {
@@ -667,6 +696,7 @@
     stopLoading() {
       if (!this.loader || !this.progressBar) return;
       clearInterval(this.progressTimer);
+      clearTimeout(this.loadTimeout);
       this.loader.classList.remove('visible');
       this.loader.classList.add('hidden');
       this.progressBar.style.width = '0%';
