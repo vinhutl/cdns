@@ -1,220 +1,311 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#050505">
   <title>sienna.</title>
-  <link rel="icon" href="https://cdn.jsdelivr.net/gh/yellowdevelopment@main/sienna/favicon.ico/" type="image/x-icon" />
-  <link rel="shortcut icon" href="/favicon.ico" type="image/x-icon" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet" />
-  <link href="sienna.css" rel="stylesheet" />
+  <link rel="icon" href="favicon.ico" type="image/x-icon">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="sienna.css" rel="stylesheet">
+  <style>
+    /* ── Landing fills the full screen ── */
+    .page-landing {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* ── Browse section starts exactly below the fold ── */
+    .page-browse {
+      min-height: 100vh;
+      padding: 48px 24px 84px;
+      border-top: 1px solid var(--border);
+    }
+
+    /* ── Slideshow at top of browse ── */
+    .featured {
+      position: relative;
+    }
+
+    /* ── Gap between slideshow dots and the search/grid below ── */
+    .featured-dots {
+      margin-bottom: 32px;
+    }
+
+    /* Settings Layout with Sidebar */
+    .settings-modal {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 900px;
+      height: 600px;
+      background: #0a0a0a;
+      border: 1px solid #222;
+      border-radius: 16px;
+      z-index: 2000;
+      display: flex;
+      overflow: hidden;
+      color: white;
+    }
+
+    .settings-sidebar {
+      width: 200px;
+      background: #050505;
+      border-right: 1px solid #222;
+      padding: 30px 15px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .settings-sidebar button {
+      background: transparent;
+      border: none;
+      color: #666;
+      text-align: left;
+      padding: 12px 15px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: 600;
+      transition: 0.2s;
+    }
+
+    .settings-sidebar button:hover {
+      background: #111;
+      color: white;
+    }
+
+    .settings-main {
+      flex: 1;
+      padding: 40px;
+      overflow-y: auto;
+      scroll-behavior: smooth;
+    }
+
+    .settings-section {
+      margin-bottom: 60px;
+    }
+
+    /* Bigger Theme Previews */
+    .theme-preview-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 20px;
+      margin-top: 20px;
+    }
+
+    .theme-item {
+      aspect-ratio: 16/9;
+      background: #151515;
+      border: 1px solid #333;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: transform 0.2s, border-color 0.2s;
+    }
+
+    .theme-item:hover {
+      transform: scale(1.03);
+      border-color: #555;
+    }
+
+    /* OG Loading GIF Size Fix */
+    .game-visor-loader-img {
+      width: auto !important;
+      height: auto !important;
+      max-width: none !important;
+      transform: scale(1.5);
+    }
+  </style>
 </head>
 <body>
+  <main>
 
-  <!-- Grain texture overlay for depth -->
-  <div class="grain-overlay" aria-hidden="true"></div>
+    <!-- ── Section 1: Landing / Title ── -->
+    <section class="page page-landing" id="page-landing" aria-label="sienna">
+      <div class="landing-inner">
+        <h1 class="title">sienna.</h1>
+        <button class="scroll-btn" id="scrollBtn" type="button" aria-label="Browse games">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M6 9l6 6 6-6"></path>
+          </svg>
+        </button>
+      </div>
+    </section>
 
-  <canvas id="particleCanvas"></canvas>
-  <div id="sidebar-container"></div>
+    <!-- ── Section 2: Featured slideshow + game grid (same section, below the fold) ── -->
+    <section class="page page-browse" id="page-browse" aria-label="Browse">
+      <div class="browse-inner" id="browseInner">
 
-  <!-- ══ PAGE 1: LANDING ══ -->
-  <section class="page" id="page-landing">
-    <div class="title" data-text="sienna.">sienna.</div>
-
-    <button class="scroll-btn" id="scrollBtn" aria-label="Scroll to browse">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
-           stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-        <polyline points="6 9 12 15 18 9"/>
-      </svg>
-    </button>
-  </section>
-
-  <!-- ══ PAGE 2: BROWSE ══ -->
-  <section class="page" id="page-browse">
-    <div class="browse-inner" id="browseInner">
-
-      <!-- Heading + dropdown -->
-      <div class="browse-heading">
-        <span class="browse-heading-static">You are currently viewing</span>
-
-        <div class="browse-dropdown" id="browseDropdown">
-          <button class="browse-dropdown-btn" id="browseDropdownBtn" aria-haspopup="listbox">
-            <span class="browse-dropdown-label" id="browseDropdownLabel">All Games</span>
-            <svg class="browse-dropdown-chevron" viewBox="0 0 24 24" fill="none"
-                 stroke="currentColor" stroke-width="2"
-                 stroke-linecap="round" stroke-linejoin="round">
-              <polyline points="6 9 12 15 18 9"/>
-            </svg>
+        <!-- Slideshow at the very top of this section -->
+        <section class="featured" id="featured" aria-label="Featured">
+          <button class="featured-arrow left" id="featuredPrev" type="button" aria-label="Previous featured">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18l-6-6 6-6"></path></svg>
           </button>
+          <div class="featured-inner" id="featuredInner"></div>
+          <button class="featured-arrow right" id="featuredNext" type="button" aria-label="Next featured">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg>
+          </button>
+        </section>
+        <div class="featured-dots" id="featuredDots" aria-label="Featured navigation"></div>
 
-          <div class="browse-dropdown-menu" role="listbox" id="browseDropdownMenu">
-            <div class="browse-dropdown-item active" role="option" data-value="All Games">
-              <span class="item-dot"></span>All Games
-            </div>
-            <div class="browse-dropdown-item" role="option" data-value="All Apps">
-              <span class="item-dot"></span>All Apps
+        <!-- Search + filter bar -->
+        <div class="browse-top">
+          <div class="browse-heading">
+            <span class="browse-heading-static">Viewing</span>
+            <div class="browse-dropdown" id="browseDropdown">
+              <button class="browse-dropdown-btn" id="browseDropdownBtn" type="button" aria-haspopup="listbox" aria-expanded="false">
+                <span class="browse-dropdown-label" id="browseDropdownLabel">All Games</span>
+                <svg class="browse-dropdown-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M6 9l6 6 6-6"></path>
+                </svg>
+              </button>
+              <div class="browse-dropdown-menu" role="listbox" id="browseDropdownMenu">
+                <div class="browse-dropdown-item active" role="option" data-value="All Games" aria-selected="true">All Games</div>
+                <div class="browse-dropdown-item" role="option" data-value="All Apps" aria-selected="false">All Apps</div>
+              </div>
             </div>
           </div>
+
+          <div class="browse-actions">
+            <button class="custom-game-btn" id="customGameBtn" type="button" aria-label="Add custom game">+ Custom</button>
+            <label class="browse-search-wrap" for="browseSearch">
+              <svg class="browse-search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="11" cy="11" r="8"></circle>
+                <path d="M21 21l-4.35-4.35"></path>
+              </svg>
+              <input class="browse-search" id="browseSearch" type="search" placeholder="Search" autocomplete="off" spellcheck="false">
+            </label>
+          </div>
         </div>
+
+        <!-- Favorites + all titles grid -->
+        <section id="favoritesSection" class="favorites-section hidden" aria-label="Favorites">
+          <div class="grid-section-label">Favorites</div>
+          <div class="browse-grid" id="favoritesGrid"></div>
+        </section>
+
+        <div class="grid-section-label" id="titlesCount">yellowdevelopment</div>
+        <div class="browse-grid" id="browseGrid"></div>
+
       </div>
+    </section>
 
-      <!-- Search bar (new) -->
-      <div class="browse-search-wrap">
-        <div class="browse-search-container">
-          <svg class="browse-search-icon" viewBox="0 0 24 24" fill="none"
-               stroke="currentColor" stroke-width="2"
-               stroke-linecap="round" stroke-linejoin="round">
-            <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
-          </svg>
-          <input class="browse-search" id="browseSearch"
-                 type="search" placeholder="Search…" autocomplete="off" spellcheck="false" />
-        </div>
-      </div>
+  </main>
 
-      <!-- Featured carousel -->
-      <div class="featured" id="featured">
-        <button class="featured-arrow left" id="featuredPrev" aria-label="Previous featured">◀</button>
-        <div class="featured-inner" id="featuredInner">
-          <!-- populated by JS -->
-        </div>
-        <button class="featured-arrow right" id="featuredNext" aria-label="Next featured">▶</button>
-      </div>
-      <div class="featured-dots" id="featuredDots" aria-label="Featured navigation dots"></div>
-
-      <!-- Grid section label -->
-      <div class="grid-section-label">All titles</div>
-
-      <!-- Grid — populated by JS -->
-      <div class="browse-grid" id="browseGrid"></div>
-
-    </div>
-  </section>
-
-  <!-- ══ INFO BUTTON ══ -->
-  <button class="info-btn" id="infoBtn" aria-label="App info">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
-         stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-      <circle cx="12" cy="12" r="10"/>
-      <line x1="12" y1="8" x2="12" y2="8"/>
-      <line x1="12" y1="12" x2="12" y2="16"/>
+  <!-- ── Info button & popup ── -->
+  <button class="info-btn" id="infoBtn" type="button" aria-label="Site info">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <circle cx="12" cy="12" r="10"></circle>
+      <path d="M12 16v-4"></path>
+      <path d="M12 8h.01"></path>
     </svg>
   </button>
 
-  <!-- ══ INFO POPUP ══ -->
-  <div class="info-popup" id="infoPopup">
+  <div class="info-popup" id="infoPopup" role="dialog" aria-label="Site info">
     <div class="popup-header">
       <div>
-        <div class="popup-name">sienna v1</div>
-        <div class="popup-version">build 002</div>
+        <div class="popup-name">sienna.</div>
+        <div class="popup-version">v0.8.0</div>
       </div>
-      <div class="popup-badge" data-status="pre-release">pre-release</div>
+      <div class="popup-badge">BETA</div>
     </div>
-
     <div class="popup-divider"></div>
-
-    <div class="popup-client">
-      <div class="popup-client-dot"></div>
-      <span class="popup-client-label">client</span>
-      <span class="popup-client-value">Night. beta v1</span>
+    <div class="popup-row">
+      <span>Client</span>
+      <strong>Night.</strong>
     </div>
-
+    <div class="popup-row">
+      <span>Build</span>
+      <strong>016</strong>
+    </div>
     <div class="popup-divider"></div>
-
-    <div class="popup-analytics-header">
-      <span class="popup-analytics-label">Analytics</span>
-      <span class="popup-analytics-tag">in development</span>
+    <div class="popup-credits">
+      <div class="popup-credits-title">Credits</div>
+      <p class="popup-credits-text">
+        Thank you to sites & people like <strong>selenite</strong>, <strong>gn-math</strong>, <strong>3kh0</strong>, <strong>freezenova</strong>, <strong>wasm.rip</strong>, <strong>UGS (Ultimate Game Stash)</strong>, <strong>g+</strong>, <strong>truffled.lol</strong>, <strong>interstellar</strong>, and <strong>doge unblocker</strong> for the inspiration and games I might've taken for this project (original assets should still belong in games).
+      </p>
+      <p class="popup-credits-text">
+        vibe coded to oblivion
+      </p>
     </div>
-
-    <div class="popup-graph">
-      <canvas id="graphCanvas"></canvas>
-      <div class="popup-graph-overlay">
-        <div class="popup-graph-label">In Development</div>
-        <div class="popup-graph-sublabel">site visit module</div>
-      </div>
-    </div>
-    <div class="popup-footer">made with ❤️ by yellowdevelopmnt</div>
   </div>
 
-  <!-- ══ GAME VIEWER WINDOW ── TO BOTTOM SO FIXED/OVERLAY AREN'T NESTED INSIDE INFO PANEL -->
+  <!-- ── Game Visor ── -->
   <div id="gameVisorOverlay" class="game-visor-overlay" aria-hidden="true"></div>
   <div id="gameVisor" class="game-visor" role="dialog" aria-modal="true" aria-label="Game window">
     <div class="game-visor-titlebar" id="gameVisorTitlebar">
       <div class="mac-controls">
         <button class="mac-btn red" id="gameVisorClose" type="button" aria-label="Close game window"></button>
-        <button class="mac-btn yellow" id="gameVisorMinimize" type="button" aria-label="Minimize or restore game window"></button>
+        <button class="mac-btn yellow" id="gameVisorMinimize" type="button" aria-label="Minimize game window"></button>
         <button class="mac-btn green" id="gameVisorFullscreen" type="button" aria-label="Toggle fullscreen"></button>
       </div>
-      <div class="game-visor-title" id="gameVisorTitle">Game</div>
+      <div class="game-visor-title-area">
+        <div class="game-visor-title" id="gameVisorTitle">Game</div>
+      </div>
       <div class="game-visor-actions">
-        <button id="gameVisorRefresh" class="game-visor-action-btn" type="button" aria-label="Refresh game">⟳</button>
-        <button id="gameVisorOpenBlank" class="game-visor-action-btn" type="button" aria-label="Open game in new about:blank tab">⧉</button>
+        <button id="gameVisorRefresh" class="game-visor-action-btn" type="button" aria-label="Refresh game">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8.1 8.1 0 0 0-15.5-2M4 4v5h5M4 13a8.1 8.1 0 0 0 15.5 2M20 20v-5h-5"></path></svg>
+        </button>
+        <button id="gameVisorOpenBlank" class="game-visor-action-btn" type="button" aria-label="Open game in new tab">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3h7v7M10 14L21 3M21 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5"></path></svg>
+        </button>
       </div>
     </div>
     <div id="gameVisorLoader" class="game-visor-loader hidden" aria-hidden="true">
       <div class="game-visor-progress" aria-label="Loading progress bar">
         <div id="gameVisorProgressBar" class="game-visor-progress-bar"></div>
       </div>
-      <img src="loading.gif" alt="Loading" class="game-visor-loader-img" />
+      <img src="loading.gif" alt="" class="game-visor-loader-img">
     </div>
-    <iframe id="gameVisorIframe" class="game-visor-iframe" src="" frameborder="0" allowfullscreen allow="autoplay; picture-in-picture; fullscreen; clipboard-write"></iframe>
+    <iframe id="gameVisorIframe" class="game-visor-iframe" src="" allow="autoplay; picture-in-picture; fullscreen; clipboard-write"></iframe>
   </div>
 
   <div id="gameVisorDock" class="game-visor-dock hidden" aria-label="Game tabs">
-    <button id="gameVisorDockToggle" class="game-visor-dock-toggle" aria-label="Toggle game tabs">«</button>
+    <button id="gameVisorDockToggle" class="game-visor-dock-toggle" type="button" aria-label="Toggle game tabs">&lt;&lt;</button>
     <div id="gameVisorDockTabs" class="game-visor-dock-tabs"></div>
   </div>
 
-  <!-- ══ INLINE ENHANCEMENT SCRIPT ─═ -->
-  <script>
-    /* ── Scroll button ── */
-    document.getElementById('scrollBtn')?.addEventListener('click', () => {
-      document.getElementById('page-browse')?.scrollIntoView({ behavior: 'smooth' });
-    });
-
-    /* ── Browse reveal on scroll ── */
-    const browseInner = document.getElementById('browseInner');
-    if (browseInner) {
-      const obs = new IntersectionObserver(([entry]) => {
-        if (entry.isIntersecting) {
-          browseInner.classList.add('revealed');
-          obs.disconnect();
-        }
-      }, { threshold: 0.05 });
-      obs.observe(browseInner);
-    }
-
-    /* ── Search filter ──
-       night.js wraps each entry as:
-         <div class="browse-tile">
-           <a class="browse-card" href="…"><img …></a>
-           <div class="browse-card-name">Name</div>
-         </div>
-       We show/hide the whole tile so the card image always stays visible.
-    ── */
-    document.getElementById('browseSearch')?.addEventListener('input', function () {
-      const q = this.value.trim().toLowerCase();
-      document.querySelectorAll('.browse-tile').forEach(tile => {
-        const name = (tile.querySelector('.browse-card-name')?.textContent || '').toLowerCase();
-        tile.style.display = (!q || name.includes(q)) ? '' : 'none';
-      });
-    });
-
-    /* Re-apply search when night.js replaces grid content */
-    const browseGrid = document.getElementById('browseGrid');
-    if (browseGrid) {
-      new MutationObserver(() => {
-        const searchEl = document.getElementById('browseSearch');
-        if (searchEl && searchEl.value.trim()) searchEl.dispatchEvent(new Event('input'));
-      }).observe(browseGrid, { childList: true, subtree: true });
-    }
-  </script>
+  <!-- ── Custom Game Modal ── -->
+  <div id="customGameModal" class="custom-game-modal" aria-hidden="true">
+    <div class="custom-game-modal-content">
+      <div class="custom-game-modal-header">
+        <span class="custom-game-modal-title">Add Custom Game</span>
+        <button class="custom-game-modal-close" id="customGameModalClose" type="button" aria-label="Close">&times;</button>
+      </div>
+      <div class="custom-game-modal-body">
+        <label class="custom-game-field">
+          <span class="custom-game-label">Game Name</span>
+          <input class="custom-game-input" id="customGameName" type="text" placeholder="My Custom Game" autocomplete="off" spellcheck="false">
+        </label>
+        <div class="custom-game-type-toggle">
+          <button class="custom-game-type-btn active" data-type="html" type="button">HTML</button>
+          <button class="custom-game-type-btn" data-type="url" type="button">URL</button>
+        </div>
+        <label class="custom-game-field" id="customGameHtmlField">
+          <span class="custom-game-label">HTML Code</span>
+          <textarea class="custom-game-textarea" id="customGameHtml" rows="8" placeholder="<!DOCTYPE html><html>...</html>" autocomplete="off" spellcheck="false"></textarea>
+        </label>
+        <label class="custom-game-field hidden" id="customGameUrlField">
+          <span class="custom-game-label">Game URL</span>
+          <input class="custom-game-input" id="customGameUrl" type="url" placeholder="https://example.com/game" autocomplete="off" spellcheck="false">
+        </label>
+      </div>
+      <div class="custom-game-modal-footer">
+        <button class="custom-game-btn-secondary" id="customGameCancel" type="button">Cancel</button>
+        <button class="custom-game-btn-primary" id="customGameAdd" type="button">Add Game</button>
+      </div>
+    </div>
+  </div>
 
   <script src="mages.js"></script>
   <script src="apps.js"></script>
   <script src="sienna.js"></script>
   <script src="night.js"></script>
-
 </body>
 </html>
