@@ -1203,51 +1203,6 @@
       this.open('internal:settings', 'Settings');
     },
 
-    /**
-     * Fetches a local game HTML file, rewrites its <base> href to point to the
-     * CDN (jsdelivr), and returns a blob: URL so the game runs in a blob: origin
-     * instead of file://. This prevents cross-origin issues that cause some
-     * browsers to display raw HTML source when loading local files in an iframe.
-     */
-    async fetchAndServeGameHtml(url) {
-      try {
-        const response = await fetch(url);
-        if (!response.ok) return null;
-        let html = await response.text();
-
-        // Find the <base> tag and extract its href (the CDN base URL)
-        const baseMatch = html.match(/<base\s+(?:[^>]*?\s)?href\s*=\s*["']([^"']+)["']/i);
-        if (baseMatch) {
-          const cdnBase = baseMatch[1];
-          // Ensure the base href ends with a slash so relative URLs resolve correctly
-          const normalizedBase = cdnBase.endsWith('/') ? cdnBase : cdnBase + '/';
-          // Rewrite the <base> tag to point to the CDN (it may already be correct,
-          // but we ensure it's properly formatted)
-          html = html.replace(
-            /<base\s+(?:[^>]*?\s)?href\s*=\s*["'][^"']*["']/i,
-            `<base href="${normalizedBase}"`
-          );
-        }
-
-        // Create a blob URL from the modified HTML
-        const blob = new Blob([html], { type: 'text/html' });
-        return URL.createObjectURL(blob);
-      } catch (e) {
-        console.error('gameVisor: failed to fetch and serve game HTML:', e);
-        return null;
-      }
-    },
-
-    /**
-     * Determines if a URL is a local game file (relative path to a local HTML file).
-     */
-    isLocalGameFile(url) {
-      // Absolute URLs (http, https, data, blob, about, internal, etc.) are not local
-      if (/^(?:[a-zA-Z][a-zA-Z\d+\-.]*:|\/\/)/.test(url)) return false;
-      // Relative paths that point to HTML files are considered local game files
-      return /\.html?$/i.test(url);
-    },
-
     open(url, name = 'Game', gameData = null) {
       // Lazy-init if elements aren't captured yet to prevent race conditions
       if (!this.container || !this.iframe) {
@@ -1290,31 +1245,10 @@
         const panel = document.getElementById('settingsPanel');
         if (panel) panel.style.display = 'none';
         this.startLoading();
-
-        // For local game files (relative paths to HTML files), fetch the HTML,
-        // rewrite the <base> tag to point to the CDN, and serve via blob: URL.
-        // This avoids cross-origin issues when running from file:// protocol.
-        if (this.isLocalGameFile(resolvedUrl)) {
-          this.fetchAndServeGameHtml(resolvedUrl).then((blobUrl) => {
-            if (blobUrl) {
-              this.replaceIframe('about:blank');
-              requestAnimationFrame(() => {
-                if (this.iframe) this.iframe.src = blobUrl;
-              });
-            } else {
-              // Fallback: load the URL directly
-              this.replaceIframe('about:blank');
-              requestAnimationFrame(() => {
-                if (this.iframe) this.iframe.src = resolvedUrl;
-              });
-            }
-          });
-        } else {
-          this.replaceIframe('about:blank');
-          requestAnimationFrame(() => {
-            if (this.iframe) this.iframe.src = resolvedUrl;
-          });
-        }
+        this.replaceIframe('about:blank');
+        requestAnimationFrame(() => {
+          if (this.iframe) this.iframe.src = resolvedUrl;
+        });
       }
 
       if (tab) {
@@ -1325,7 +1259,6 @@
       document.body.classList.add('game-visor-open');
       window.siennaSettings?.apply();
     },
-
 
     close() {
       if (!this.container || !this.overlay || !this.iframe) return;
@@ -1408,28 +1341,10 @@
         if (panel) panel.style.display = 'none';
         if (this.iframe.src !== tab.url) {
           this.startLoading();
-
-          // For local game files, fetch and serve via blob: URL
-          if (this.isLocalGameFile(tab.url)) {
-            this.fetchAndServeGameHtml(tab.url).then((blobUrl) => {
-              if (blobUrl) {
-                this.replaceIframe('about:blank');
-                requestAnimationFrame(() => {
-                  if (this.iframe) this.iframe.src = blobUrl;
-                });
-              } else {
-                this.replaceIframe('about:blank');
-                requestAnimationFrame(() => {
-                  if (this.iframe) this.iframe.src = tab.url;
-                });
-              }
-            });
-          } else {
-            this.replaceIframe('about:blank');
-            requestAnimationFrame(() => {
-              if (this.iframe) this.iframe.src = tab.url;
-            });
-          }
+          this.replaceIframe('about:blank');
+          requestAnimationFrame(() => {
+            if (this.iframe) this.iframe.src = tab.url;
+          });
           tab.loaded = true;
         }
       }
@@ -1440,7 +1355,6 @@
       document.body.classList.add('game-visor-open');
       window.siennaSettings?.apply();
     },
-
 
     startLoading() {
       if (!this.loader || !this.progressBar) return;

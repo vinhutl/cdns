@@ -553,13 +553,6 @@ window.MAGES_GAMES = [
     "author": "Team Salvato"
   },
   {
-    "name": "Yandere Simulator",
-    "image": "icons/yanderesim.webp",
-    "url": "yanderesimulator/index.html",
-    "section": "Port",
-    "author": "YandereDev"
-  },
-  {
     "name": "I Hate My Waifu Streamer",
     "image": "icons/ihatemywaifustreamer.webp",
     "url": "ihatemywaifustreamer/index.html",
@@ -696,13 +689,6 @@ window.MAGES_GAMES = [
     "name": "Karlson",
     "image": "icons/karlson.webp",
     "url": "karlson/index.html",
-    "section": "Port",
-    "author": "Dani"
-  },
-  {
-    "name": "Karlson 2D",
-    "image": "icons/karlson2d.webp",
-    "url": "karlson2d/index.html",
     "section": "Port",
     "author": "Dani"
   },

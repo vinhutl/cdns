@@ -230,9 +230,6 @@
       <p class="popup-credits-text">
         Thank you to sites & people like <strong>selenite</strong>, <strong>gn-math</strong>, <strong>3kh0</strong>, <strong>freezenova</strong>, <strong>wasm.rip</strong>, <strong>UGS (Ultimate Game Stash)</strong>, <strong>g+</strong>, <strong>truffled.lol</strong>, <strong>interstellar</strong>, and <strong>doge unblocker</strong> for the inspiration and games I might've taken for this project (original assets should still belong in games).
       </p>
-      <p class="popup-credits-text">
-        vibe coded to oblivion
-      </p>
     </div>
   </div>
 
@@ -307,5 +304,12 @@
   <script src="apps.js"></script>
   <script src="sienna.js"></script>
   <script src="night.js"></script>
+
+  <script>
+    // Scroll button snaps down to the browse section
+    document.getElementById('scrollBtn').addEventListener('click', () => {
+      document.getElementById('page-browse').scrollIntoView({ behavior: 'smooth' });
+    });
+  </script>
 </body>
 </html>
