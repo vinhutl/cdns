@@ -1192,6 +1192,62 @@ made by yellowdevelopment
       return replacement;
     },
 
+    loadHtmlInIframe(html) {
+      // Load HTML content into the iframe using multiple strategies:
+      // 1. Try data: URI (works in sandboxed iframes, no allow-same-origin needed)
+      // 2. Fall back to srcdoc (works in most cases, bypasses blob: URL restrictions)
+      // 3. Fall back to document.write (works in sandboxed iframes with allow-scripts)
+      if (!this.iframe) return;
+      
+      // Strategy 1: data: URI - encode the HTML as a data URI
+      // Data URIs work in sandboxed iframes because they create a unique origin
+      // and don't require allow-same-origin. This is the most reliable approach.
+      try {
+        const encoded = 'data:text/html;charset=utf-8,' + encodeURIComponent(html);
+        this.replaceIframe(encoded);
+        return;
+      } catch (e) {
+        console.warn('gameVisor: data: URI approach failed', e);
+      }
+      
+      // Strategy 2: srcdoc - set directly on the current iframe
+      // This is a simpler approach but may not work in all sandboxed environments
+      try {
+        this.iframe.removeAttribute('src');
+        this.iframe.srcdoc = html;
+        return;
+      } catch (e) {
+        console.warn('gameVisor: srcdoc approach failed', e);
+      }
+      
+      // Strategy 3: document.write via about:blank
+      try {
+        const iframe = this.iframe;
+        iframe.removeAttribute('srcdoc');
+        iframe.src = 'about:blank';
+        const writeContent = () => {
+          try {
+            const doc = iframe.contentDocument || iframe.contentWindow?.document;
+            if (doc && doc.readyState !== 'complete') {
+              setTimeout(writeContent, 50);
+              return;
+            }
+            if (doc) {
+              doc.open();
+              doc.write(html);
+              doc.close();
+            }
+          } catch (e2) {
+            console.warn('gameVisor: document.write fallback failed', e2);
+          }
+        };
+        setTimeout(writeContent, 100);
+        iframe.addEventListener('load', () => setTimeout(writeContent, 50), { once: true });
+      } catch (e) {
+        console.error('gameVisor: all HTML injection methods failed', e);
+      }
+    },
+
     updateTitleArea(name, gameData) {
       this.titleEl.textContent = name;
       this.currentGameData = gameData;
@@ -1239,9 +1295,19 @@ made by yellowdevelopment
       // Returns prepared HTML string for srcdoc injection, or null if not available.
       // This replaces the old blob URL approach which fails on Google Sites due to
       // sandboxed iframes blocking blob: URLs (missing allow-same-origin).
-      if (!gameData || !gameData.html) return null;
+      // First, try to get HTML from gameData directly
+      let html = gameData?.html || null;
+      
+      // If no html in gameData, try to look it up from customGames by _customId
+      if (!html && gameData?._customId) {
+        const customGame = customGames.getAll().find(g => g.id === gameData._customId);
+        if (customGame) {
+          html = customGame.html || null;
+        }
+      }
+      
+      if (!html) return null;
       try {
-        let html = gameData.html;
         // Inject a style to force black background so white text doesn't clash
         const forcedBg = '<style>html, body { background: #000 !important; }</style>';
         // Handle cases where <head> might have different casing or spacing
@@ -1321,11 +1387,13 @@ made by yellowdevelopment
         if (panel) panel.style.display = 'none';
         this.startLoading();
         if (isCustomHtml) {
-          // Use srcdoc for custom HTML - bypasses Google Sites sandbox restrictions
-          this.replaceIframe('about:blank', preparedHtml);
+          // Use loadHtmlInIframe for custom HTML - uses multiple strategies to
+          // bypass Google Sites sandbox restrictions (blob: URLs blocked, srcdoc fallback)
+          this.loadHtmlInIframe(preparedHtml);
         } else {
           this.replaceIframe(resolvedUrl);
         }
+
       }
 
       if (tab) {
@@ -1422,11 +1490,12 @@ made by yellowdevelopment
         const isCustomHtml = preparedHtml !== null;
 
         if (isCustomHtml) {
-          // For custom HTML tabs, use srcdoc to bypass Google Sites sandbox restrictions
+          // For custom HTML tabs, use loadHtmlInIframe to bypass Google Sites sandbox restrictions
           this.startLoading();
-          this.replaceIframe('about:blank', preparedHtml);
+          this.loadHtmlInIframe(preparedHtml);
           tab.loaded = true;
         } else if (this.iframe.src !== tab.url) {
+
           this.startLoading();
           this.replaceIframe('about:blank');
           requestAnimationFrame(() => {
@@ -1507,14 +1576,15 @@ made by yellowdevelopment
       const currentSrc = this.iframe.src;
       
       if (currentSrcdoc) {
-        // For custom HTML content, re-inject via srcdoc
+        // For custom HTML content, re-inject via loadHtmlInIframe
         const preparedHtml = this.getPreparedHtml(this.currentGameData);
         if (preparedHtml) {
           this.startLoading();
-          this.replaceIframe('about:blank', preparedHtml);
+          this.loadHtmlInIframe(preparedHtml);
         }
         return;
       }
+
       
       if (!currentSrc) return;
       
