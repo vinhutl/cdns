@@ -174,30 +174,26 @@ made by yellowdevelopment
 
     toGameItems() {
       return this.items.map((g) => {
-        // Generate a blob URL from the stored HTML
-        let url = g.url || '';
-        if (g.html && !url) {
-          try {
-            let html = g.html;
-            // Fix: ensure <base href> works correctly with blob URLs
-            html = html.replace(
-              /<base\s+href=["']([^"']*)["']\s*\/?>/gi,
-              (match, href) => {
-                if (/^(https?:)?\/\//i.test(href)) return match;
-                const resolved = new URL(href, window.location.origin).href;
-                return `<base href="${resolved}">`;
-              }
-            );
-            const blob = new Blob([html], { type: 'text/html' });
-            url = URL.createObjectURL(blob);
-          } catch (e) {
-            url = '';
-          }
+        // For URL-type custom games, use the URL directly
+        if (g._type === 'url') {
+          return {
+            name: g.name,
+            image: '',
+            url: g.url || '',
+            section: 'Custom',
+            author: 'You',
+            _customId: g.id,
+          };
         }
+        // For HTML-type custom games, use an internal marker URL and pass the raw HTML
+        // via the returned object. Blob URLs are NOT used because Google Sites' sandboxed
+        // iframes block blob: URLs (missing allow-same-origin), causing raw HTML text display.
+        // Instead, the gameVisor will use srcdoc to inject the HTML directly.
         return {
           name: g.name,
           image: '',
-          url: url,
+          url: 'internal:custom-html-' + g.id,
+          html: g.html || '',
           section: 'Custom',
           author: 'You',
           _customId: g.id,
@@ -1177,10 +1173,19 @@ made by yellowdevelopment
       this.iframe.addEventListener('error', this.iframeErrorHandler);
     },
 
-    replaceIframe(nextSrc = 'about:blank') {
+    replaceIframe(nextSrc = 'about:blank', nextHtml = null) {
       if (!this.iframe) return null;
       const replacement = this.iframe.cloneNode(false);
-      replacement.src = nextSrc;
+      // Clear both src and srcdoc to ensure a clean state
+      replacement.removeAttribute('src');
+      replacement.removeAttribute('srcdoc');
+      if (nextHtml !== null) {
+        // Use srcdoc for custom HTML content - this bypasses Google Sites'
+        // sandboxed iframe restrictions that block blob: URLs
+        replacement.srcdoc = nextHtml;
+      } else {
+        replacement.src = nextSrc;
+      }
       this.iframe.replaceWith(replacement);
       this.iframe = replacement;
       this.bindIframeEvents();
@@ -1230,17 +1235,21 @@ made by yellowdevelopment
       return tab;
     },
 
-    getGameHtmlBlobUrl(gameData) {
+    getPreparedHtml(gameData) {
+      // Returns prepared HTML string for srcdoc injection, or null if not available.
+      // This replaces the old blob URL approach which fails on Google Sites due to
+      // sandboxed iframes blocking blob: URLs (missing allow-same-origin).
       if (!gameData || !gameData.html) return null;
       try {
-        // Inject a style to force black background so white text doesn't clash
         let html = gameData.html;
+        // Inject a style to force black background so white text doesn't clash
         const forcedBg = '<style>html, body { background: #000 !important; }</style>';
-        html = html.replace('<head>', '<head>' + forcedBg);
+        // Handle cases where <head> might have different casing or spacing
+        html = html.replace(/<head\b[^>]*>/i, (match) => match + forcedBg);
 
-        // Fix: ensure <base href> works correctly with blob URLs
-        // When HTML is loaded from a blob URL, relative <base href> paths
-        // resolve relative to the blob URL, not the intended CDN.
+        // Fix: ensure <base href> works correctly with srcdoc
+        // When HTML is loaded via srcdoc, relative <base href> paths
+        // resolve relative to the parent document, not the intended CDN.
         // We need to make sure the base href is absolute.
         html = html.replace(
           /<base\s+href=["']([^"']*)["']\s*\/?>/gi,
@@ -1253,10 +1262,9 @@ made by yellowdevelopment
           }
         );
 
-        const blob = new Blob([html], { type: 'text/html' });
-        return URL.createObjectURL(blob);
+        return html;
       } catch (e) {
-        console.error('gameVisor: failed to create blob URL from embedded HTML', e);
+        console.error('gameVisor: failed to prepare HTML for srcdoc injection', e);
         return null;
       }
     },
@@ -1273,11 +1281,12 @@ made by yellowdevelopment
       if (!this.container || !this.iframe) return;
       const isSettings = url === 'internal:settings';
 
-      // Check if game has embedded HTML — use blob URL instead of file path
-      const blobUrl = this.getGameHtmlBlobUrl(gameData);
-      const resolvedUrl = isSettings ? url : (blobUrl || util.resolveUrl(url));
+      // Check if game has embedded HTML — use srcdoc instead of blob URL
+      // Blob URLs fail on Google Sites due to sandboxed iframes blocking blob: URLs
+      const preparedHtml = this.getPreparedHtml(gameData);
+      const isCustomHtml = preparedHtml !== null;
+      const resolvedUrl = isSettings ? url : util.resolveUrl(url);
       const tab = this.addTab(resolvedUrl, name, gameData);
-
 
       // If settings, we track the ID manually but don't save to array
       this.activeTabId = isSettings ? 'internal:settings' : (tab ? tab.id : null);
@@ -1311,10 +1320,12 @@ made by yellowdevelopment
         const panel = document.getElementById('settingsPanel');
         if (panel) panel.style.display = 'none';
         this.startLoading();
-        this.replaceIframe('about:blank');
-        requestAnimationFrame(() => {
-          if (this.iframe) this.iframe.src = resolvedUrl;
-        });
+        if (isCustomHtml) {
+          // Use srcdoc for custom HTML - bypasses Google Sites sandbox restrictions
+          this.replaceIframe('about:blank', preparedHtml);
+        } else {
+          this.replaceIframe(resolvedUrl);
+        }
       }
 
       if (tab) {
@@ -1405,7 +1416,17 @@ made by yellowdevelopment
         this.iframe.style.display = 'block';
         const panel = document.getElementById('settingsPanel');
         if (panel) panel.style.display = 'none';
-        if (this.iframe.src !== tab.url) {
+
+        // Check if this tab has custom HTML content (stored in gameData)
+        const preparedHtml = this.getPreparedHtml(tab.gameData);
+        const isCustomHtml = preparedHtml !== null;
+
+        if (isCustomHtml) {
+          // For custom HTML tabs, use srcdoc to bypass Google Sites sandbox restrictions
+          this.startLoading();
+          this.replaceIframe('about:blank', preparedHtml);
+          tab.loaded = true;
+        } else if (this.iframe.src !== tab.url) {
           this.startLoading();
           this.replaceIframe('about:blank');
           requestAnimationFrame(() => {
@@ -1481,7 +1502,20 @@ made by yellowdevelopment
     refresh() {
       if (!this.iframe) return;
       
+      // Check if the iframe is using srcdoc (custom HTML)
+      const currentSrcdoc = this.iframe.srcdoc;
       const currentSrc = this.iframe.src;
+      
+      if (currentSrcdoc) {
+        // For custom HTML content, re-inject via srcdoc
+        const preparedHtml = this.getPreparedHtml(this.currentGameData);
+        if (preparedHtml) {
+          this.startLoading();
+          this.replaceIframe('about:blank', preparedHtml);
+        }
+        return;
+      }
+      
       if (!currentSrc) return;
       
       // Start loading indicator
@@ -1495,12 +1529,29 @@ made by yellowdevelopment
     openBlank() {
       if (!this.iframe) return;
 
+      // Check if the iframe is using srcdoc (custom HTML)
+      const currentSrcdoc = this.iframe.srcdoc;
       let url = this.iframe.src;
 
       // Fall back to active tab URL if iframe src is empty
       if (!url && this.activeTabId) {
         const activeTab = this.tabs.find((t) => t.id === this.activeTabId);
         if (activeTab) url = activeTab.url;
+      }
+
+      // For custom HTML content (srcdoc), create a temporary blob URL for cloaking
+      if (currentSrcdoc && !url) {
+        try {
+          const blob = new Blob([currentSrcdoc], { type: 'text/html;charset=utf-8' });
+          url = URL.createObjectURL(blob);
+          // Open in new window and revoke the blob URL after a short delay
+          window.siennaSettings?.handleCloak?.(url);
+          setTimeout(() => URL.revokeObjectURL(url), 10000);
+          return;
+        } catch (e) {
+          console.error('gameVisor: failed to create blob URL for openBlank', e);
+          return;
+        }
       }
 
       if (!url) return;
