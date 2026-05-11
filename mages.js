@@ -553,6 +553,13 @@ window.MAGES_GAMES = [
     "author": "Team Salvato"
   },
   {
+    "name": "Yandere Simulator",
+    "image": "icons/yanderesim.webp",
+    "url": "yanderesimulator/index.html",
+    "section": "Port",
+    "author": "YandereDev"
+  },
+  {
     "name": "I Hate My Waifu Streamer",
     "image": "icons/ihatemywaifustreamer.webp",
     "url": "ihatemywaifustreamer/index.html",
@@ -690,6 +697,13 @@ window.MAGES_GAMES = [
     "image": "icons/karlson.webp",
     "url": "karlson/index.html",
     "section": "Port",
+    "author": "Dani"
+  },
+  {
+    "name": "Karlson 2D",
+    "image": "icons/karlson2d.webp",
+    "url": "karlson2d/index.html",
+    "section": "",
     "author": "Dani"
   },
   {
@@ -1522,6 +1536,20 @@ window.MAGES_GAMES = [
     "name": "Baldi's Basic's Birthday Bash",
     "image": "icons/bbbirthdaybash.webp",
     "url": "bbbirthdaybashwebport/index.html",
+    "section": "Port",
+    "author": "Basically Games"
+  },
+  {
+    "name": "-3",
+    "image": "icons/-3.webp",
+    "url": "-3/index.html",
+    "section": "Port",
+    "author": "Basically Games"
+  },
+  {
+    "name": "-b",
+    "image": "icons/-b.webp",
+    "url": "-b/index.html",
     "section": "Port",
     "author": "Basically Games"
   },
@@ -3717,7 +3745,7 @@ window.MAGES_GAMES = [
     "author": "John Cooney"
   },
   {
-    "name": "Throw Rocks At Shit",
+    "name": "Throw Rocks At Stuff",
     "image": "icons/throwrocks.webp",
     "url": "throwrocks/index.html",
     "section": "",
