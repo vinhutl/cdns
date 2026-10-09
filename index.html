@@ -1,0 +1,450 @@
+<!--
+
+           /$$                                            
+          |__/                                            
+  /$$$$$$$ /$$  /$$$$$$  /$$$$$$$  /$$$$$$$   /$$$$$$     
+ /$$_____/| $$ /$$__  $$| $$__  $$| $$__  $$ |____  $$    
+|  $$$$$$ | $$| $$$$$$$$| $$  \ $$| $$  \ $$  /$$$$$$$    
+ \____  $$| $$| $$_____/| $$  | $$| $$  | $$ /$$__  $$    
+ /$$$$$$$/| $$|  $$$$$$$| $$  | $$| $$  | $$|  $$$$$$$ /$$
+|_______/ |__/ \_______/|__/  |__/|__/  |__/ \_______/|__/
+                                                          
+                                                          
+Welcome to sienna! the best unbl*cked g4mes website ever (I think)
+made by yellowdevelopment
+
+-->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-EVWNXLCQR5"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-EVWNXLCQR5');
+</script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="sienna. | The best free unbl*cked games site. | Personalized learning with a comprehensive K-12 curriculum meeting the needs of unique learners.">
+  <meta name="theme-color" content="#050505">
+  <title>sienna.</title>
+  <link rel="icon" href="favicon.ico" type="image/x-icon">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inconsolata:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Inconsolata:wght@400;500;600;700;800&display=swap" rel="stylesheet"></noscript>
+  <link rel="preload" href="css/sienna.css" as="style">
+  
+  <link href="css/sienna.css" rel="stylesheet">
+</head>
+<body>
+  <canvas id="bubbleCanvas" aria-hidden="true"></canvas>
+
+  <!-- ── Top Navigation ── -->
+  <nav class="top-nav" id="topNav" aria-label="Primary">
+    <div class="top-nav-inner">
+      <div class="top-nav-left">
+        <a class="top-nav-brand" href="javascript:void(0)" data-page-link="home" aria-label="sienna home">sienna.</a>
+      </div>
+      <div class="top-nav-center">
+        <a class="site-nav-link active" href="javascript:void(0)" data-page-link="home" aria-label="Homepage">Home</a>
+        <a class="site-nav-link" href="javascript:void(0)" data-page-link="games" aria-label="Games page">Games</a>
+      </div>
+      <div class="top-nav-right">
+        <button class="top-nav-updates-btn" id="updatesBtn" type="button" aria-label="Updates" aria-haspopup="dialog" aria-expanded="false">
+          <svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 576 512" height="1em" width="1em" xmlns="http://www.w3.org/2000/svg"><path d="M567.938 243.908L462.25 85.374A48.003 48.003 0 0 0 422.311 64H153.689a48 48 0 0 0-39.938 21.374L8.062 243.908A47.994 47.994 0 0 0 0 270.533V400c0 26.51 21.49 48 48 48h480c26.51 0 48-21.49 48-48V270.533a47.994 47.994 0 0 0-8.062-26.625zM162.252 128h251.497l85.333 128H376l-32 64H232l-32-64H76.918l85.334-128z"></path></svg>
+        </button>
+        <button class="top-nav-settings-btn" id="topNavSettingsBtn" type="button" aria-label="Settings">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="3"></circle>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+          </svg>
+        </button>
+        <div class="account-menu" id="accountMenu">
+          <button class="account-avatar-btn" id="accountBtn" type="button" aria-label="Account menu">
+            <span class="account-avatar" id="accountAvatar">
+              <img src="logo.webp" alt="" class="account-avatar-img" id="accountAvatarImg">
+              <span class="account-avatar-letter" id="accountAvatarLetter" style="display:none;"></span>
+            </span>
+          </button>
+          <div class="account-dropdown" id="accountDropdown" role="menu" aria-label="Account menu">
+            <!-- Populated dynamically -->
+          </div>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+
+    <!-- ── Section 1: Landing / Title ── -->
+    <section class="page page-landing" id="page-landing" aria-label="sienna">
+      <div class="landing-inner">
+        <div class="landing-stage" aria-label="sienna">
+          <h1 class="title">sienna.</h1>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── Section 2: Featured slideshow + game grid (same section, below the fold) ── -->
+    <section class="page page-browse" id="page-browse" aria-label="Browse">
+      <div class="browse-inner" id="browseInner">
+
+        <!-- Slideshow at the very top of this section -->
+        <section class="featured" id="featured" aria-label="Featured">
+          <div class="featured-bg" id="featuredBg" aria-hidden="true"></div>
+          <button class="featured-arrow left" id="featuredPrev" type="button" aria-label="Previous featured">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18l-6-6 6-6"></path></svg>
+          </button>
+          <div class="featured-inner" id="featuredInner"></div>
+          <button class="featured-arrow right" id="featuredNext" type="button" aria-label="Next featured">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg>
+          </button>
+        </section>
+        <div class="featured-dots" id="featuredDots" aria-label="Featured navigation"></div>
+
+        <!-- Search + filter bar -->
+        <div class="browse-top">
+          <div class="browse-heading">
+            <span class="browse-heading-static">Viewing</span>
+            <div class="browse-dropdown" id="browseProviderDropdown">
+              <button class="browse-dropdown-btn" id="browseProviderBtn" type="button" aria-haspopup="listbox" aria-expanded="false">
+                <!-- Name injected by providerPicker.update() in js/night.js, from the
+                     provider registry (js/providers.js) - never written here. -->
+                <span class="browse-dropdown-label" id="browseProviderLabel"></span>
+                <svg class="browse-dropdown-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M6 9l6 6 6-6"></path>
+                </svg>
+              </button>
+              <div class="browse-dropdown-menu" role="listbox" id="browseProviderMenu"></div>
+            </div>
+            <span class="browse-heading-divider" id="browseHeadingDivider" aria-hidden="true">|</span>
+            <div class="browse-dropdown" id="browseDropdown">
+              <button class="browse-dropdown-btn" id="browseDropdownBtn" type="button" aria-haspopup="listbox" aria-expanded="false">
+                <span class="browse-dropdown-label" id="browseDropdownLabel">All Games</span>
+                <svg class="browse-dropdown-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M6 9l6 6 6-6"></path>
+                </svg>
+              </button>
+              <div class="browse-dropdown-menu" role="listbox" id="browseDropdownMenu">
+                <div class="browse-dropdown-item active" role="option" data-value="All Games" aria-selected="true">All Games</div>
+                <div class="browse-dropdown-item" role="option" data-value="All Apps" aria-selected="false">All Apps</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="browse-actions">
+            <button class="custom-game-btn" id="customGameBtn" type="button" aria-label="Add custom game">+ Custom</button>
+            <label class="browse-search-wrap" for="browseSearch">
+              <svg class="browse-search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="11" cy="11" r="8"></circle>
+                <path d="M21 21l-4.35-4.35"></path>
+              </svg>
+              <input class="browse-search" id="browseSearch" type="search" placeholder="Search" autocomplete="off" spellcheck="false">
+            </label>
+          </div>
+        </div>
+
+        <!-- Favorites + all titles grid -->
+        <section id="favoritesSection" class="favorites-section hidden" aria-label="Favorites">
+          <div class="grid-section-label">Favorites</div>
+          <div class="browse-grid" id="favoritesGrid"></div>
+        </section>
+
+        <div class="grid-section-label" id="titlesCount">yellowdevelopment</div>
+        <div class="browse-grid" id="browseGrid"></div>
+
+      </div>
+    </section>
+
+  </main>
+
+
+  <!-- ── Game Visor ── -->
+  <div id="gameVisorOverlay" class="game-visor-overlay" aria-hidden="true"></div>
+  <div id="gameVisor" class="game-visor" role="dialog" aria-modal="true" aria-label="Game window">
+    <div class="game-visor-titlebar" id="gameVisorTitlebar">
+      <div class="mac-controls">
+        <button class="mac-btn red" id="gameVisorClose" type="button" aria-label="Close game window"></button>
+        <button class="mac-btn yellow" id="gameVisorMinimize" type="button" aria-label="Minimize game window"></button>
+        <button class="mac-btn green" id="gameVisorFullscreen" type="button" aria-label="Toggle fullscreen"></button>
+      </div>
+      <div class="game-visor-title-area">
+        <div class="game-visor-title" id="gameVisorTitle">Game</div>
+      </div>
+      <div class="game-visor-actions">
+        <button id="gameVisorDownload" class="game-visor-action-btn" type="button" aria-label="Download game HTML" title="Download game HTML" style="display:none;">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"></path></svg>
+        </button>
+        <button id="gameVisorRefresh" class="game-visor-action-btn" type="button" aria-label="Refresh game">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8.1 8.1 0 0 0-15.5-2M4 4v5h5M4 13a8.1 8.1 0 0 0 15.5 2M20 20v-5h-5"></path></svg>
+        </button>
+        <button id="gameVisorOpenBlank" class="game-visor-action-btn" type="button" aria-label="Open game in new tab">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3h7v7M10 14L21 3M21 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5"></path></svg>
+        </button>
+      </div>
+    </div>
+    <div id="gameVisorLoader" class="game-visor-loader hidden" aria-hidden="true">
+      <div class="game-visor-progress" aria-label="Loading progress bar">
+        <div id="gameVisorProgressBar" class="game-visor-progress-bar"></div>
+      </div>
+      <img src="loading.gif" alt="" class="game-visor-loader-img">
+    </div>
+    <iframe id="gameVisorIframe" class="game-visor-iframe" src="" allow="autoplay; picture-in-picture; fullscreen; clipboard-write"></iframe>
+  </div>
+
+  <div id="gameVisorDock" class="game-visor-dock hidden" aria-label="Game tabs">
+    <button id="gameVisorDockToggle" class="game-visor-dock-toggle" type="button" aria-label="Toggle game tabs"><<</button>
+    <div id="gameVisorDockTabs" class="game-visor-dock-tabs"></div>
+  </div>
+
+  <!-- ── Login / Account Modal ── -->
+  <div id="loginModalOverlay" class="login-modal-overlay" aria-hidden="true">
+    <div class="login-modal">
+      <div class="login-modal-header">
+        <span class="login-modal-title" id="loginModalTitle">Log In</span>
+      </div>
+      <div class="login-modal-body">
+        <label class="login-modal-field">
+          <span class="login-modal-label">Username</span>
+          <input class="login-modal-input" id="loginModalUsername" type="text" placeholder="enter username" autocomplete="off" spellcheck="false" maxlength="20">
+        </label>
+        <div class="login-modal-criteria hidden" id="loginModalUsernameCriteria">
+          <div class="login-modal-criteria-item invalid" data-criteria-key="usernameLength">3-20 characters</div>
+          <div class="login-modal-criteria-item invalid" data-criteria-key="usernamePattern">Letters & numbers only</div>
+        </div>
+        <label class="login-modal-field">
+          <span class="login-modal-label">Password</span>
+          <input class="login-modal-input" id="loginModalPassword" type="password" placeholder="enter password" autocomplete="off">
+        </label>
+        <div class="login-modal-criteria hidden" id="loginModalPasswordCriteria">
+          <div class="login-modal-criteria-item invalid" data-criteria-key="passwordLength">8+ characters</div>
+        </div>
+        <div class="login-modal-switch">
+          <span id="loginModalSwitchText">Don't have an account?</span>
+          <button class="login-modal-switch-btn" id="loginModalSwitchBtn" type="button" data-login-tab="register">Sign up</button>
+        </div>
+        <div class="login-modal-error" id="loginModalError"></div>
+      </div>
+      <div class="login-modal-footer">
+        <button class="login-modal-btn-secondary" id="loginModalCancel" type="button">Cancel</button>
+        <button class="login-modal-btn-primary" id="loginModalSubmit" type="button">Log In</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── Encryption Modal (shared by encrypt + decrypt flows) ── -->
+  <!-- Cloud Saving Notice Popup -->
+  <div id="cloudSaveNoticeOverlay" class="login-modal-overlay modal-overlay-stacked" aria-hidden="true">
+    <div class="login-modal compact-modal" role="dialog" aria-modal="true" aria-labelledby="cloudSaveNoticeTitle">
+      <div class="login-modal-header">
+        <span class="login-modal-title" id="cloudSaveNoticeTitle">Cloud Saving is down</span>
+      </div>
+      <div class="login-modal-body compact-modal-body">
+        <p class="modal-message">You can still manually save your data in Settings - Account - Download / Upload.</p>
+      </div>
+      <div class="login-modal-footer">
+        <button class="login-modal-btn-primary" id="cloudSaveNoticeOk" type="button">Got it</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Download Encryption Choice Popup -->
+  <div id="downloadEncryptionChoiceOverlay" class="login-modal-overlay" aria-hidden="true">
+    <div class="login-modal" role="dialog" aria-modal="true" aria-labelledby="downloadEncryptionChoiceTitle">
+      <div class="login-modal-header">
+        <span class="login-modal-title" id="downloadEncryptionChoiceTitle">Encrypt save file?</span>
+      </div>
+      <div class="login-modal-body compact-modal-body">
+        <p class="modal-message">Encryption protects your downloaded save with a key. You will need that key to upload and restore it later.</p>
+      </div>
+      <div class="login-modal-footer modal-footer-three">
+        <button class="login-modal-btn-secondary" id="downloadEncryptionChoiceCancel" type="button">Cancel</button>
+        <button class="login-modal-btn-secondary" id="downloadEncryptionChoicePlain" type="button">Download without encryption</button>
+        <button class="login-modal-btn-primary" id="downloadEncryptionChoiceEncrypt" type="button">Encrypt</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="encryptionModalOverlay" class="login-modal-overlay" aria-hidden="true">
+    <div class="login-modal" role="dialog" aria-modal="true" aria-labelledby="encryptionModalTitle">
+      <div class="login-modal-header">
+        <span class="login-modal-title" id="encryptionModalTitle">Encrypt Save File</span>
+      </div>
+      <div class="login-modal-body">
+        <p class="encryption-modal-intro" id="encryptionModalIntro">Protect your save file with a key. Use any characters — letters, numbers, and symbols. Save this key somewhere safe; you will need it to restore your file.</p>
+
+        <label class="login-modal-field">
+          <span class="login-modal-label">Key</span>
+          <input class="login-modal-input" id="encryptionModalKey" type="password" placeholder="create a key" autocomplete="off" spellcheck="false">
+        </label>
+
+        <label class="login-modal-field" id="encryptionModalConfirmField">
+          <span class="login-modal-label">Confirm Key</span>
+          <input class="login-modal-input" id="encryptionModalKeyConfirm" type="password" placeholder="re-enter your key" autocomplete="off" spellcheck="false">
+        </label>
+
+        <label class="encryption-modal-ack-field" id="encryptionModalAckField">
+          <input type="checkbox" id="encryptionModalAck" class="encryption-modal-checkbox">
+          <span class="encryption-modal-ack-text">
+            I understand that <strong>if I lose this key, my save file is gone forever</strong>.
+            There is no way to recover a forgotten key — sienna cannot decrypt it for me.
+          </span>
+        </label>
+
+        <div class="login-modal-error" id="encryptionModalError"></div>
+      </div>
+      <div class="login-modal-footer">
+        <button class="login-modal-btn-secondary" id="encryptionModalCancel" type="button">Cancel</button>
+        <button class="login-modal-btn-primary" id="encryptionModalSubmit" type="button">Encrypt</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── Custom Game Modal ── -->
+  <div id="customGameModal" class="custom-game-modal" aria-hidden="true">
+    <div class="custom-game-modal-content">
+      <div class="custom-game-modal-header">
+        <span class="custom-game-modal-title">Add Custom Game</span>
+        <button class="custom-game-modal-close" id="customGameModalClose" type="button" aria-label="Close">&times;</button>
+      </div>
+      <div class="custom-game-modal-body">
+        <label class="custom-game-field">
+          <span class="custom-game-label">Game Name</span>
+          <input class="custom-game-input" id="customGameName" type="text" placeholder="My Custom Game" autocomplete="off" spellcheck="false">
+        </label>
+        <div class="custom-game-type-toggle">
+          <button class="custom-game-type-btn active" data-type="html" type="button">HTML</button>
+          <button class="custom-game-type-btn" data-type="url" type="button">URL</button>
+        </div>
+        <label class="custom-game-field" id="customGameHtmlField">
+          <span class="custom-game-label">HTML Code</span>
+          <textarea class="custom-game-textarea" id="customGameHtml" rows="8" placeholder="<!DOCTYPE html><html>...</html>" autocomplete="off" spellcheck="false"></textarea>
+        </label>
+        <label class="custom-game-field hidden" id="customGameUrlField">
+          <span class="custom-game-label">Game URL</span>
+          <input class="custom-game-input" id="customGameUrl" type="url" placeholder="https://example.com/game" autocomplete="off" spellcheck="false">
+        </label>
+      </div>
+      <div class="custom-game-modal-footer">
+        <button class="custom-game-btn-secondary" id="customGameCancel" type="button">Cancel</button>
+        <button class="custom-game-btn-primary" id="customGameAdd" type="button">Add Game</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════
+       SIENNA CORE SCRIPTS
+  ════════════════════════════════════════════════════════ -->
+  <script src="js/providers.js" defer></script>
+  <script src="js/sienna.js" defer></script>
+  <script src="js/save.js" defer></script>
+  <script src="js/siennadb.js" defer></script>
+  <script src="js/night.js" defer></script>
+
+  <script src="js/plugins.js" defer></script>
+  <script src="js/404.js" defer></script>
+
+  <!-- ── Tutorial Overlay ── -->
+  <div id="tutorialOverlay" class="tutorial-overlay" aria-hidden="true">
+    <div class="tutorial-modal">
+      <div class="tutorial-header">
+        <div></div>
+        <button class="tutorial-skip-btn" id="tutorialSkipBtn" type="button">Skip</button>
+      </div>
+      <div class="tutorial-body" id="tutorialBody">
+        <img class="tutorial-logo" id="tutorialLogo" src="logo.webp" alt="sienna" style="width: 120px; height: auto; display: block;" />
+        <div class="tutorial-title" id="tutorialTitle">Welcome to sienna.</div>
+        <p class="tutorial-desc" id="tutorialDesc">This is a minimal tutorial to show you a few core features of sienna.</p>
+      </div>
+      <div class="tutorial-footer">
+        <div class="tutorial-dots" id="tutorialDots"></div>
+        <div class="tutorial-nav">
+          <button class="tutorial-nav-btn" id="tutorialPrevBtn" type="button">Back</button>
+          <button class="tutorial-nav-btn primary" id="tutorialNextBtn" type="button">Next</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── Profile Picture Cropper Modal ── -->
+  <div id="pfpCropperOverlay" class="pfp-cropper-overlay" aria-hidden="true">
+    <div class="pfp-cropper">
+      <div class="login-modal-header">
+        <span class="login-modal-title">Crop Profile Picture</span>
+      </div>
+      <div class="pfp-cropper-body">
+        <div class="pfp-cropper-workspace" id="pfpCropperWorkspace">
+          <img id="pfpCropperImage" src="" alt="" draggable="false">
+          <div class="pfp-cropper-mask"></div>
+        </div>
+        <div class="pfp-cropper-tools">
+          <span class="login-modal-label">Zoom</span>
+          <input type="range" class="pfp-cropper-zoom-slider" id="pfpCropperZoom" min="0.5" max="3" step="0.01" value="1">
+        </div>
+      </div>
+      <div class="login-modal-footer">
+        <button class="login-modal-btn-secondary" id="pfpCropperCancel" type="button">Cancel</button>
+        <button class="login-modal-btn-primary" id="pfpCropperConfirm" type="button">Save</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── File Size Warning Popup ── -->
+  <div id="fileSizeWarningOverlay" class="file-size-warning-overlay" aria-hidden="true">
+    <div class="file-size-warning">
+      <div class="login-modal-header">
+        <span class="login-modal-title">File Too Large</span>
+      </div>
+      <div class="login-modal-body" style="text-align:center;padding-bottom:8px;">
+        <p class="file-size-warning-msg">You can't upload files over 2MB.</p>
+        <p class="file-size-warning-sub">Please choose a smaller image and try again.</p>
+      </div>
+      <div class="login-modal-footer">
+        <button class="login-modal-btn-primary" id="fileSizeWarningOk" type="button">Got it</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── Invalid Image Popup ── -->
+  <div id="invalidImageOverlay" class="file-size-warning-overlay" aria-hidden="true">
+    <div class="file-size-warning">
+      <div class="login-modal-header">
+        <span class="login-modal-title">Invalid Image</span>
+      </div>
+      <div class="login-modal-body" style="text-align:center;padding-bottom:8px;">
+        <p class="file-size-warning-msg">The selected file is not a valid image.</p>
+        <p class="file-size-warning-sub">Please choose a JPG, PNG, GIF, or WebP image.</p>
+      </div>
+      <div class="login-modal-footer">
+        <button class="login-modal-btn-primary" id="invalidImageOk" type="button">Got it</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── Page Not Found Popup (opened by js/404.js after a 404 redirect) ── -->
+  <div id="notFoundOverlay" class="login-modal-overlay modal-overlay-stacked" aria-hidden="true">
+    <div class="login-modal compact-modal" role="dialog" aria-modal="true" aria-labelledby="notFoundTitle">
+      <div class="login-modal-header">
+        <span class="login-modal-title" id="notFoundTitle">Page not found</span>
+      </div>
+      <div class="login-modal-body compact-modal-body">
+        <p class="modal-message">Uh oh, the page you were looking for has either been moved/deleted</p>
+        <!-- Filled in by js/404.js, but only when the requested URL matches a night. game. -->
+        <div class="notfound-suggest" id="notFoundSuggest" hidden>
+          <div class="notfound-suggest-title">Could you be looking for…</div>
+          <div class="notfound-suggest-grid" id="notFoundSuggestGrid"></div>
+        </div>
+      </div>
+      <div class="login-modal-footer">
+        <button class="login-modal-btn-primary" id="notFoundOk" type="button">Got it</button>
+      </div>
+    </div>
+  </div>
+
+</body>
+</html>
